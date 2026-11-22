@@ -40,6 +40,14 @@ const nextConfig: NextConfig = {
    * next/font zahtevata natančno napisano pravilo, ki ga je treba preizkusiti
    * na živi domeni. Napačno napisan CSP tiho polomi stran.
    */
+  /**
+   * KOLO SREČE (Cockta × Šeherezada) — statična stran v public/kolo-srece/.
+   * /kolo-srece postreže index.html; v proxy.ts je izvzeta iz jezikovne obdelave.
+   */
+  async rewrites() {
+    return [{ source: "/kolo-srece", destination: "/kolo-srece/index.html" }];
+  },
+
   async headers() {
     return [
       {
@@ -114,6 +122,10 @@ const nextConfig: NextConfig = {
           { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive, nosnippet" },
           { key: "Referrer-Policy", value: "no-referrer" },
         ],
+      },
+      {
+        source: "/kolo-srece",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
       {
         source: "/links/:path*",

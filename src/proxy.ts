@@ -53,5 +53,5 @@ export default function proxy(zahteva: NextRequest) {
 // ?jezik=), ker vsa besedila na njem napiše lastnik, ne prevajalec.
 // Vse o tem je v src/app/(statistika)/ — glej README.md tam.
 export const config = {
-  matcher: "/((?!api|_next|_vercel|q/|statistika|links|anketa)[^.]*)",
+  matcher: "/((?!api|_next|_vercel|q/|statistika|links|anketa|kolo-srece)[^.]*)",
 };
