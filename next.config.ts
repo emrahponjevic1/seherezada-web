@@ -45,7 +45,10 @@ const nextConfig: NextConfig = {
    * /kolo-srece postreže index.html; v proxy.ts je izvzeta iz jezikovne obdelave.
    */
   async rewrites() {
-    return [{ source: "/kolo-srece", destination: "/kolo-srece/index.html" }];
+    return [
+      { source: "/kolo-srece", destination: "/kolo-srece/index.html" },
+      { source: "/kolo-srece/admin", destination: "/kolo-srece/admin/index.html" },
+    ];
   },
 
   async headers() {
@@ -125,6 +128,10 @@ const nextConfig: NextConfig = {
       },
       {
         source: "/kolo-srece",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/kolo-srece/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
       {

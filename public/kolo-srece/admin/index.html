@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+  <base href="/kolo-srece/">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Zaloga nagrad · Cockta × Šeherezada</title>
+  <link rel="stylesheet" href="admin.css">
+  <script src="prizes.js" defer></script>
+  <script src="admin.js" type="module"></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brands">
+      <img src="art/cockta-yellow.png" alt="Cockta" width="112" height="68">
+      <span aria-hidden="true">×</span>
+      <img src="seherezada.png" alt="Šeherezada" width="90" height="44">
+    </div>
+    <a href="./">Nazaj na igro</a>
+  </header>
+  <main>
+    <section class="panel login" id="login">
+      <div class="product-art" aria-hidden="true">
+        <img class="brand-mark" src="art/cockta-yellow.png" alt="">
+        <img class="bottle lime" src="art/lime.webp" alt="">
+        <img class="bottle original" src="art/original.webp" alt="">
+      </div>
+      <div class="login-content">
+      <h1 id="login-title">Prijava za skrbnika</h1>
+      <p id="login-intro">Preverjanje nastavitev …</p>
+      <form id="pin-form" hidden>
+        <label for="pin">PIN</label>
+        <input id="pin" type="password" inputmode="numeric" pattern="[0-9]{6,12}"
+               minlength="6" maxlength="12" autocomplete="current-password" required>
+        <div id="pin-confirmation" hidden>
+          <label for="confirm-pin">Ponovi PIN</label>
+          <input id="confirm-pin" type="password" inputmode="numeric" pattern="[0-9]{6,12}"
+                 minlength="6" maxlength="12" autocomplete="new-password" disabled required>
+        </div>
+        <button class="primary" id="login-button" type="submit">Prijava</button>
+      </form>
+      <p class="status" id="login-status" role="status"></p>
+      </div>
+    </section>
+
+    <section class="panel" id="stock-panel" hidden>
+      <div class="panel-header">
+        <div>
+        <h1 id="stock-title" tabindex="-1">Zaloga nagrad</h1>
+        <p>Stanje in igre v tem brskalniku.</p>
+        </div>
+        <button class="quiet" id="logout" type="button">Odjava</button>
+      </div>
+      <dl class="stats" aria-label="Statistika igre">
+        <div class="stat stat-total"><dt>Odigrane igre</dt><dd id="games-total">0</dd></div>
+        <div class="stat"><dt>Dobitki</dt><dd id="games-won">0</dd></div>
+        <div class="stat"><dt>Brez dobitka</dt><dd id="games-missed">0</dd></div>
+      </dl>
+      <p class="stats-note">Števec beleži igre od uvedbe statistike.</p>
+      <div class="stock-card">
+      <table>
+        <thead><tr><th scope="col">Nagrada</th><th scope="col">Začetna zaloga</th><th scope="col">Preostalo</th></tr></thead>
+        <tbody id="stock-rows"></tbody>
+        <tfoot><tr><th scope="row">Skupaj</th><td id="initial-total"></td><td id="remaining-total"></td></tr></tfoot>
+      </table>
+      <div class="actions">
+        <button class="quiet" id="refresh-stock" type="button">Osveži</button>
+        <button class="danger" id="request-reset" type="button">Ponastavi zalogo</button>
+      </div>
+      <p class="status" id="stock-status" role="status"></p>
+      </div>
+      <section class="stock-card spin-history" aria-labelledby="history-title">
+        <h2 id="history-title">Zgodovina vrtenj</h2>
+        <p>Čas je prikazan po ljubljanskem času.</p>
+        <div class="actions history-tools">
+          <div class="report-actions" aria-label="Izvoz poročila">
+            <button class="quiet" id="export-pdf" type="button">Izvozi PDF</button>
+            <button class="quiet" id="export-xlsx" type="button">Izvozi Excel</button>
+          </div>
+          <button class="danger" id="request-history-reset" type="button">Ponastavi zgodovino</button>
+        </div>
+        <p class="status" id="history-status" role="status"></p>
+        <p id="history-empty" hidden>Nova vrtenja se bodo prikazala tukaj.</p>
+        <table id="history-table" hidden>
+          <thead><tr><th scope="col">Igra</th><th scope="col">Datum in čas</th><th scope="col">Izid</th></tr></thead>
+          <tbody id="history-rows"></tbody>
+        </table>
+        <div class="actions" id="history-actions" hidden>
+          <button class="quiet" id="history-newer" type="button">Novejša vrtenja</button>
+          <button class="quiet" id="history-older" type="button">Starejša vrtenja</button>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <dialog id="reset-dialog" aria-labelledby="reset-title">
+    <h2 id="reset-title">Ponastavi zalogo na 200 nagrad?</h2>
+    <p>Začetna zaloga vseh petih nagrad bo obnovljena. Števec iger in zgodovina vrtenj se ohranita.</p>
+    <form class="actions" id="reset-form" method="dialog">
+      <button class="quiet" value="cancel" autofocus>Prekliči</button>
+      <button class="danger" value="reset">Ponastavi</button>
+    </form>
+  </dialog>
+  <dialog id="history-reset-dialog" aria-labelledby="history-reset-title">
+    <h2 id="history-reset-title">Izbriši zgodovino vrtenj?</h2>
+    <p>Zgodovina in števci se izbrišejo. Naslednje vrtenje bo igra 1. Zaloga nagrad ostane enaka.</p>
+    <form class="actions" id="history-reset-form" method="dialog">
+      <button class="quiet" value="cancel" autofocus>Prekliči</button>
+      <button class="danger" value="reset">Ponastavi zgodovino</button>
+    </form>
+  </dialog>
+</body>
+</html>
