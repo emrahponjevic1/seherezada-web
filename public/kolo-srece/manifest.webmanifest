@@ -1,0 +1,17 @@
+{
+  "id": "/kolo-srece",
+  "name": "Kolo sreče · Cockta × Šeherezada",
+  "short_name": "Kolo sreče",
+  "lang": "sl",
+  "start_url": "/kolo-srece",
+  "scope": "/kolo-srece",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#081e64",
+  "theme_color": "#081e64",
+  "icons": [
+    { "src": "/kolo-srece/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/kolo-srece/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/kolo-srece/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
