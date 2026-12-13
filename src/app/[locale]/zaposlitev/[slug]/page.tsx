@@ -2,22 +2,33 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { hreflangZaSluge, localizedSlugUrl } from "@/i18n/urls";
 import type { AppLocale } from "@/i18n/urls";
-import { SHARE_IMAGE, SITE_NAME, localeByCode } from "@/data/site";
+import { LOCALES, SHARE_IMAGE, SITE_NAME, localeByCode } from "@/data/site";
 import { notFound } from "next/navigation";
-import { Link } from "@/i18n/navigation";
+import { Link, getPathname } from "@/i18n/navigation";
 import SiteNavbar from "@/components/SiteNavbar";
 import SiteFooter from "@/components/SiteFooter";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
-import { OPEN_POSITIONS, jezikiOglasa, jobBySlug, oglasVJeziku } from "@/data/jobs";
+import {
+  OPEN_POSITIONS,
+  jezikiOglasa,
+  jobBySlug,
+  oglasVJeziku,
+  slugOglasa,
+  vsiSlugiOglasa,
+} from "@/data/jobs";
 import { LOCATIONS, PHONES_HR } from "@/data/locations";
 import { COMPANY } from "@/data/company";
 import styles from "@/components/careers/CareersPageContent.module.css";
 
 const BASE = "https://seherezada.net";
 
-/** Vsako odprto mesto dobi svojo stran. Slug pride iz src/data/jobs.ts. */
+/**
+ * Vsako odprto mesto dobi svojo stran. Slug pride iz src/data/jobs.ts in je v
+ * vsakem prevodu svoj. Napačen par (slovenski slug na angleški strani) vrne
+ * 404, enako kot pri objavah na blogu.
+ */
 export function generateStaticParams() {
-  return OPEN_POSITIONS.map((job) => ({ slug: job.slug }));
+  return OPEN_POSITIONS.flatMap(vsiSlugiOglasa).map((slug) => ({ slug }));
 }
 
 export const dynamicParams = false;
@@ -33,7 +44,8 @@ export async function generateMetadata({
   const tm = await getTranslations({ locale, namespace: "meta" });
   const osnova = jobBySlug(slug);
 
-  if (!osnova) return { title: tm("oglasNiNajden") };
+  if (!osnova || slugOglasa(osnova, locale) !== slug)
+    return { title: tm("oglasNiNajden") };
   const job = oglasVJeziku(osnova, locale);
   const jeziki = jezikiOglasa(osnova);
 
@@ -47,7 +59,7 @@ export async function generateMetadata({
       canonical: url,
       languages: hreflangZaSluge(
         "/zaposlitev/[slug]",
-        Object.fromEntries(jeziki.map((j) => [j, job.slug]))
+        Object.fromEntries(jeziki.map((j) => [j, slugOglasa(osnova, j)]))
       ),
     },
     // V jeziku brez prevoda je besedilo slovensko. Gost stran lahko odpre,
@@ -91,9 +103,23 @@ export default async function JobPage({
 
   const osnova = jobBySlug(slug);
 
-  if (!osnova) notFound();
+  if (!osnova || slugOglasa(osnova, locale) !== slug) notFound();
   const job = oglasVJeziku(osnova, locale);
   const imaPrevod = jezikiOglasa(osnova).some((j) => j === locale);
+
+  // Prekidalnik jezikov sam ne pozna slugov, zato mu povemo prave poti.
+  const potiJezikov = Object.fromEntries(
+    LOCALES.map((l) => [
+      l.code,
+      getPathname({
+        href: {
+          pathname: "/zaposlitev/[slug]",
+          params: { slug: slugOglasa(osnova, l.code) },
+        },
+        locale: l.code,
+      }),
+    ])
+  );
 
   const loc = LOCATIONS[0];
 
@@ -164,7 +190,7 @@ export default async function JobPage({
         />
       )}
 
-      <SiteNavbar activeRoute="zaposlitev" />
+      <SiteNavbar activeRoute="zaposlitev" potiJezikov={potiJezikov} />
 
       <section className={styles.careersSection}>
         <div className={styles.careersContainer}>

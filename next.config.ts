@@ -51,6 +51,20 @@ const nextConfig: NextConfig = {
     ];
   },
 
+  /**
+   * Angleški oglas je bil 13. 12. 2026 kratek čas na naslovu s slovenskim
+   * koncem. Povezava je bila morda že poslana kandidatom, zato še vedno dela.
+   */
+  async redirects() {
+    return [
+      {
+        source: "/en/careers/delo-v-kuhinji-in-strezbi",
+        destination: "/en/careers/kitchen-and-counter-staff",
+        permanent: true,
+      },
+    ];
+  },
+
   async headers() {
     return [
       {

@@ -31,6 +31,7 @@ import type { LocaleCode } from "./site";
 /** Besedila oglasa, ki se razlikujejo po jezikih. */
 type JobTexts = Pick<
   JobPosition,
+  | "slug"
   | "badge"
   | "title"
   | "pay"
@@ -159,6 +160,7 @@ export const OPEN_POSITIONS: JobPosition[] = [
     employmentTypes: ["FULL_TIME", "PART_TIME", "CONTRACTOR"],
     translations: {
       en: {
+        slug: "kitchen-and-counter-staff",
         badge: "2 people wanted",
         title: "Kitchen and counter staff (m/f)",
         pay: "to be agreed",
@@ -202,6 +204,23 @@ export function oglasVJeziku(job: JobPosition, locale: string): JobPosition {
   return { ...job, ...job.translations?.[locale as LocaleCode] };
 }
 
+/**
+ * Slug oglasa v vsakem jeziku. Jezik brez prevoda ima slovenskega, ker je
+ * tam tudi besedilo slovensko.
+ */
+export function slugOglasa(job: JobPosition, locale: string): string {
+  return oglasVJeziku(job, locale).slug;
+}
+
+/** Vsi slugi oglasa, ne glede na jezik. */
+export function vsiSlugiOglasa(job: JobPosition): string[] {
+  return [...new Set(jezikiOglasa(job).map((j) => slugOglasa(job, j)))];
+}
+
+/**
+ * Slovenski izvirnik oglasa po slugu v KATEREMKOLI jeziku. Besedilo za
+ * prikaz vrne oglasVJeziku().
+ */
 export function jobBySlug(slug: string): JobPosition | undefined {
-  return OPEN_POSITIONS.find((j) => j.slug === slug);
+  return OPEN_POSITIONS.find((j) => vsiSlugiOglasa(j).includes(slug));
 }

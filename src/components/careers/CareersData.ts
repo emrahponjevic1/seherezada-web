@@ -4,5 +4,7 @@ export type { JobPosition } from "@/data/jobs";
 export {
   OPEN_POSITIONS as JOBS_DATA,
   HAS_OPEN_POSITIONS,
+  jobBySlug,
   oglasVJeziku,
+  slugOglasa,
 } from "@/data/jobs";

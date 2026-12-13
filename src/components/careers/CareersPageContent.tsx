@@ -5,7 +5,14 @@ import { useLocale, useTranslations } from "next-intl";
 import { PHONE, PHONES_HR } from "@/data/locations";
 import { Link } from "@/i18n/navigation";
 import styles from "./CareersPageContent.module.css";
-import { JOBS_DATA, HAS_OPEN_POSITIONS, JobPosition, oglasVJeziku } from "./CareersData";
+import {
+  JOBS_DATA,
+  HAS_OPEN_POSITIONS,
+  JobPosition,
+  jobBySlug,
+  oglasVJeziku,
+  slugOglasa,
+} from "./CareersData";
 import { COMPANY } from "@/data/company";
 
 // Clean Lucide-style SVG Icons
@@ -202,9 +209,9 @@ export default function CareersPageContent() {
         urlParams.get("posao") ||
         window.location.hash.replace("#", "");
 
-      if (queryJob && JOBS_DATA.some((j) => j.slug === queryJob)) {
-        setSelectedJobId(queryJob);
-      }
+      // Povezava ima lahko slug drugega jezika — pokažemo isti oglas v tem.
+      const najden = queryJob ? jobBySlug(queryJob) : undefined;
+      if (najden) setSelectedJobId(slugOglasa(najden, jezik));
 
       const handlePopState = (e: PopStateEvent) => {
         if (e.state && e.state.view === "single" && e.state.jobId) {
@@ -217,7 +224,7 @@ export default function CareersPageContent() {
       window.addEventListener("popstate", handlePopState);
       return () => window.removeEventListener("popstate", handlePopState);
     }
-  }, []);
+  }, [jezik]);
 
   // Lock body scroll when modal is open
   useEffect(() => {
