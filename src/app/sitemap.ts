@@ -4,7 +4,7 @@ import { localizedSlugUrl, localizedUrl } from "@/i18n/urls";
 import type { StaticPathname } from "@/i18n/urls";
 import { LOCATIONS, LOCATION_SLUG } from "@/data/locations";
 import { objaveVJeziku } from "@/data/blog";
-import { OPEN_POSITIONS } from "@/data/jobs";
+import { OPEN_POSITIONS, jezikiOglasa } from "@/data/jobs";
 
 // ---------------------------------------------------------------------------
 // SITEMAP — seznam strani, ki ga oddamo Googlu
@@ -83,8 +83,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...objaveVJeziku(locale.code).map((post) =>
         entry(localizedSlugUrl("/blog/[slug]", post.slug, locale.code), 0.6)
       ),
-      // Oglasi so napisani samo v slovenščini, zato so tu samo enkrat.
-      ...(locale.code === "sl" ? OPEN_POSITIONS : []).map((job) =>
+      // Oglas je v sitemapu samo v jezikih, v katerih je napisan.
+      ...OPEN_POSITIONS.filter((job) => jezikiOglasa(job).includes(locale.code)).map((job) =>
         entry(localizedSlugUrl("/zaposlitev/[slug]", job.slug, locale.code), 0.6)
       ),
     ];

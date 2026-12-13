@@ -48,9 +48,9 @@ async function stranica(u) {
     // Objava na blogu postoji samo u jezicima na koje je prevedena, pa ima
     // manje tagova. I tada mora imati x-default i bar jedan jezik; da je skup
     // isti na svim verzijama, provjerava petlja ispod. Oglas za posao isto:
-    // pisan je samo na slovenskom.
+    // ima samo jezike na kojima je napisan.
     const kljucevi = Object.keys(s.alt);
-    const objava = /\/(blog|zaposlitev)\/[^/]+$/.test(u);
+    const objava = /\/(blog|zaposlitev|careers|karriere|lavora-con-noi|posao|kariyer)\/[^/]+$/.test(u);
     if (objava) {
       if (kljucevi.length < 2 || !kljucevi.includes("x-default"))
         javi(u + " ima hreflang " + kljucevi.join(",") + ", ocekujem jezik + x-default");

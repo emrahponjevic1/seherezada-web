@@ -26,6 +26,23 @@
 // plačami. Odstranjeni so. Spodaj je samo to, kar zares iščemo.
 // ---------------------------------------------------------------------------
 
+import type { LocaleCode } from "./site";
+
+/** Besedila oglasa, ki se razlikujejo po jezikih. */
+type JobTexts = Pick<
+  JobPosition,
+  | "badge"
+  | "title"
+  | "pay"
+  | "location"
+  | "type"
+  | "desc"
+  | "metaDesc"
+  | "tasks"
+  | "requirements"
+  | "perks"
+>;
+
 export interface JobPosition {
   /** Del naslova strani: /zaposlitev/<slug>. Male črke in vezaji, brez šumnikov. */
   slug: string;
@@ -66,6 +83,12 @@ export interface JobPosition {
    * Google to ZAHTEVA — brez tega pretečeni oglasi ostanejo v iskalniku.
    */
   validThrough: string;
+  /**
+   * Prevodi oglasa. Jezik, ki ga tu ni, pokaže slovensko besedilo, njegova
+   * stran pa je skrita pred Googlom, da ne bi videl več enakih strani.
+   * Ko spremeniš slovenski oglas, popravi tudi prevod.
+   */
+  translations?: Partial<Record<LocaleCode, JobTexts>>;
 }
 
 /*  ZAČETEK PREDLOGE — kopiraj od tu
@@ -130,16 +153,54 @@ export const OPEN_POSITIONS: JobPosition[] = [
     perks: [
       "Oblika dela po vaši izbiri: polni ali polovični delovni čas, študentsko delo ali s.p.",
       "Izkušnje so prednost, niso pa pogoj. Delo vas naučimo",
-      "Pri zaposlitvi dodatki za nočno, nedeljsko in praznično delo",
-      "Pri zaposlitvi povračilo prevoza in malice ter regres",
+      "Malica v našem lokalu",
     ],
     openings: 2,
     employmentTypes: ["FULL_TIME", "PART_TIME", "CONTRACTOR"],
+    translations: {
+      en: {
+        badge: "2 people wanted",
+        title: "Kitchen and counter staff (m/f)",
+        pay: "to be agreed",
+        location: "Ljubljana, city centre",
+        type: "Full-time or part-time, student work or self-employed (s.p.)",
+        desc: "At Šeherezada in the centre of Ljubljana we make halal kebab, yufka wraps, falafel and pizza. We are looking for two people who enjoy working with guests and with food. You can work full-time, part-time, through a student employment agency or as self-employed (s.p.). When you apply, tell us which option suits you. We accept applications until 5 January 2027.",
+        metaDesc: "We are hiring two people for kitchen and counter work in the centre of Ljubljana. Full-time, part-time, student work or self-employed (s.p.).",
+        tasks: [
+          "Preparing kebab, falafel, pizza and other dishes from our menu",
+          "Taking orders, serving guests and working at the till",
+          "Preparing orders for pick-up and delivery",
+          "Keeping the kitchen, counter and guest area clean",
+        ],
+        requirements: [
+          "Completed primary school",
+          "Basic Slovenian for talking to guests",
+          "Willingness to work in shifts, including evenings and weekends",
+          "Reliability, punctuality and respect for guests and the team",
+          "A work permit for Slovenia, if you need one",
+        ],
+        perks: [
+          "You choose how you work: full-time, part-time, student work or self-employed (s.p.)",
+          "Experience is welcome but not required. We will teach you the job",
+          "A staff meal at our restaurant",
+        ],
+      },
+    },
   },
 ];
 
 /** Ali imamo trenutno odprto vsaj eno mesto? */
 export const HAS_OPEN_POSITIONS = OPEN_POSITIONS.length > 0;
+
+/** Jeziki, v katerih je oglas zares napisan. Slovenščina je vedno med njimi. */
+export function jezikiOglasa(job: JobPosition): LocaleCode[] {
+  return ["sl", ...(Object.keys(job.translations ?? {}) as LocaleCode[])];
+}
+
+/** Oglas v izbranem jeziku; brez prevoda ostane slovenski. */
+export function oglasVJeziku(job: JobPosition, locale: string): JobPosition {
+  return { ...job, ...job.translations?.[locale as LocaleCode] };
+}
 
 export function jobBySlug(slug: string): JobPosition | undefined {
   return OPEN_POSITIONS.find((j) => j.slug === slug);

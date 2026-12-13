@@ -2,10 +2,10 @@
 
 import React, { useState, useEffect } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { PHONE } from "@/data/locations";
+import { PHONE, PHONES_HR } from "@/data/locations";
 import { Link } from "@/i18n/navigation";
 import styles from "./CareersPageContent.module.css";
-import { JOBS_DATA, HAS_OPEN_POSITIONS, JobPosition } from "./CareersData";
+import { JOBS_DATA, HAS_OPEN_POSITIONS, JobPosition, oglasVJeziku } from "./CareersData";
 import { COMPANY } from "@/data/company";
 
 // Clean Lucide-style SVG Icons
@@ -179,6 +179,7 @@ export default function CareersPageContent() {
   // Besedila o napaki so ista kot pri kontaktnem obrazcu — pot je ista.
   const tKontakt = useTranslations("kontaktStran");
   const jezik = useLocale();
+  const oglasi = JOBS_DATA.map((job) => oglasVJeziku(job, jezik));
 
   const [activeAccordionId, setActiveAccordionId] = useState<string | null>(null);
   const [selectedJobId, setSelectedJobId] = useState<string | null>(null);
@@ -382,7 +383,7 @@ export default function CareersPageContent() {
     </>
   );
 
-  const currentSingleJob = JOBS_DATA.find((j) => j.slug === selectedJobId);
+  const currentSingleJob = oglasi.find((j) => j.slug === selectedJobId);
 
   return (
     <section className={styles.careersSection}>
@@ -436,7 +437,7 @@ export default function CareersPageContent() {
 
                 {/* Job Accordion List */}
                 <div className={styles.jobsList}>
-                  {JOBS_DATA.map((job) => {
+                  {oglasi.map((job) => {
                     const isActive = activeAccordionId === job.slug;
                     const isCopied = copiedId === job.slug;
 
@@ -608,7 +609,7 @@ export default function CareersPageContent() {
                               >
                                 <LinkSvg size={13} />
                                 <span>
-                                  {isCopied ? "Povezava kopirana!" : "Kopiraj povezavo"}
+                                  {isCopied ? t("povezavaKopirana") : t("kopirajPovezavo")}
                                 </span>
                               </button>
                             </div>
@@ -806,12 +807,14 @@ export default function CareersPageContent() {
 
               <div className={styles.hrItem}>
                 <span className={styles.hrLabel}>{t("kadrovska")}</span>
-                <a
-                  href={`tel:${PHONE.hr.e164}`}
-                  className={styles.hrPhoneLink}
-                >
-                  {PHONE.hr.display}
-                </a>
+                {PHONES_HR.map((tel, i) => (
+                  <React.Fragment key={tel.e164}>
+                    {i > 0 && <span className={styles.metaDot}>•</span>}
+                    <a href={`tel:${tel.e164}`} className={styles.hrPhoneLink}>
+                      {tel.display}
+                    </a>
+                  </React.Fragment>
+                ))}
               </div>
             </div>
 
@@ -829,15 +832,19 @@ export default function CareersPageContent() {
                   <span>{t("posljiCv")}</span>
                 </a>
 
-                <a
-                  href={`tel:${PHONE.hr.e164}`}
-                  className={styles.mobilePillBtn}
-                >
-                  <div className={styles.mobilePillIcon}>
-                    <PhoneSvg size={15} />
-                  </div>
-                  <span>{t("poklici")}</span>
-                </a>
+                {PHONES_HR.map((tel) => (
+                  <a
+                    key={tel.e164}
+                    href={`tel:${tel.e164}`}
+                    aria-label={`${t("poklici")}: ${tel.display}`}
+                    className={styles.mobilePillBtn}
+                  >
+                    <div className={styles.mobilePillIcon}>
+                      <PhoneSvg size={15} />
+                    </div>
+                    <span>{tel.display}</span>
+                  </a>
+                ))}
               </div>
             </div>
           </div>

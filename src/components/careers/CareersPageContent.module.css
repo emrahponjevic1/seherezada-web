@@ -996,6 +996,11 @@
   width: 100%;
 }
 
+/* E-pošta čez celo vrstico, pod njo obe telefonski številki. */
+.mobilePillsRow > :first-child {
+  grid-column: 1 / -1;
+}
+
 @media (max-width: 540px) {
   .mobilePillsRow {
     grid-template-columns: 1fr;

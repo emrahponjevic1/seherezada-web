@@ -8,8 +8,8 @@ import { Link } from "@/i18n/navigation";
 import SiteNavbar from "@/components/SiteNavbar";
 import SiteFooter from "@/components/SiteFooter";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
-import { OPEN_POSITIONS, jobBySlug } from "@/data/jobs";
-import { LOCATIONS, PHONE } from "@/data/locations";
+import { OPEN_POSITIONS, jezikiOglasa, jobBySlug, oglasVJeziku } from "@/data/jobs";
+import { LOCATIONS, PHONES_HR } from "@/data/locations";
 import { COMPANY } from "@/data/company";
 import styles from "@/components/careers/CareersPageContent.module.css";
 
@@ -31,9 +31,11 @@ export async function generateMetadata({
   setRequestLocale(locale);
 
   const tm = await getTranslations({ locale, namespace: "meta" });
-  const job = jobBySlug(slug);
+  const osnova = jobBySlug(slug);
 
-  if (!job) return { title: tm("oglasNiNajden") };
+  if (!osnova) return { title: tm("oglasNiNajden") };
+  const job = oglasVJeziku(osnova, locale);
+  const jeziki = jezikiOglasa(osnova);
 
   // Kanonični naslov kaže na to stran v tem jeziku, ne na slovensko.
   const url = localizedSlugUrl("/zaposlitev/[slug]", job.slug, locale as AppLocale);
@@ -43,11 +45,16 @@ export async function generateMetadata({
     description: job.metaDesc,
     alternates: {
       canonical: url,
-      languages: hreflangZaSluge("/zaposlitev/[slug]", { sl: job.slug }),
+      languages: hreflangZaSluge(
+        "/zaposlitev/[slug]",
+        Object.fromEntries(jeziki.map((j) => [j, job.slug]))
+      ),
     },
-    // Oglas je napisan samo v slovenščini. Na tujih straneh ga gost lahko
-    // odpre, Google pa naj pokaže eno stran, ne šest enakih.
-    robots: locale === "sl" ? undefined : { index: false, follow: true },
+    // V jeziku brez prevoda je besedilo slovensko. Gost stran lahko odpre,
+    // Google pa naj ne vidi več enakih strani.
+    robots: jeziki.some((j) => j === locale)
+      ? undefined
+      : { index: false, follow: true },
     openGraph: {
       title: tm("oglasOgNaslov", { mesto: job.title }),
       description: job.metaDesc,
@@ -82,13 +89,16 @@ export default async function JobPage({
   const tn = await getTranslations({ locale, namespace: "navigacija" });
   const t = await getTranslations({ locale, namespace: "oglasStran" });
 
-  const job = jobBySlug(slug);
+  const osnova = jobBySlug(slug);
 
-  if (!job) notFound();
+  if (!osnova) notFound();
+  const job = oglasVJeziku(osnova, locale);
+  const imaPrevod = jezikiOglasa(osnova).some((j) => j === locale);
 
   const loc = LOCATIONS[0];
 
-  const rok = new Intl.DateTimeFormat(locale, {
+  // "en" brez dežele bi dal ameriški zapis (January 5, 2027).
+  const rok = new Intl.DateTimeFormat(locale === "en" ? "en-GB" : locale, {
     dateStyle: "long",
     timeZone: "UTC",
   }).format(new Date(job.validThrough));
@@ -113,12 +123,9 @@ export default async function JobPage({
     "@type": "JobPosting",
     title: job.title,
     // Google zahteva celoten opis dela, ne samo uvoda — zato tudi seznami.
-    // Naslovi so slovenski, ker je slovenski tudi oglas sam.
     description: [
       `<p>${job.desc}</p>`,
-      seznam("Kaj boste delali", job.tasks),
-      seznam("Kaj pričakujemo", job.requirements),
-      seznam("Kaj ponujamo", job.perks),
+      ...razdelki.map(([naslov, vrstice]) => seznam(naslov, vrstice)),
     ].join(""),
     datePosted: job.datePosted,
     validThrough: job.validThrough,
@@ -150,7 +157,7 @@ export default async function JobPage({
           { name: job.title },
         ]}
       />
-      {locale === "sl" && (
+      {imaPrevod && (
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
@@ -197,9 +204,15 @@ export default async function JobPage({
               >
                 {t("prijaviSe")}
               </Link>
-              <a href={`tel:${PHONE.hr.e164}`} className={styles.hrPhoneLink}>
-                {PHONE.hr.display}
-              </a>
+              {PHONES_HR.map((tel) => (
+                <a
+                  key={tel.e164}
+                  href={`tel:${tel.e164}`}
+                  className={styles.hrPhoneLink}
+                >
+                  {tel.display}
+                </a>
+              ))}
               <a href={`mailto:${COMPANY.email}`} className={styles.hrLink}>
                 {COMPANY.email}
               </a>
