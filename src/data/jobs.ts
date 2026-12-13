@@ -145,7 +145,7 @@ export const OPEN_POSITIONS: JobPosition[] = [
     ],
     requirements: [
       "Končana osnovna šola",
-      "Osnovno znanje slovenščine za pogovor z gosti",
+      "Osnovno znanje slovenščine za pogovor z gosti, znanje angleščine je dodatna prednost",
       "Pripravljenost na delo v izmenah, tudi zvečer in ob koncih tedna",
       "Zanesljivost, točnost in spoštljiv odnos do gostov in ekipe",
       "Dovoljenje za delo v Sloveniji, če ga potrebujete",
@@ -174,7 +174,7 @@ export const OPEN_POSITIONS: JobPosition[] = [
         ],
         requirements: [
           "Completed primary school",
-          "Basic Slovenian for talking to guests",
+          "Basic Slovenian for talking to guests; English is an advantage",
           "Willingness to work in shifts, including evenings and weekends",
           "Reliability, punctuality and respect for guests and the team",
           "A work permit for Slovenia, if you need one",
