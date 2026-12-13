@@ -23,7 +23,7 @@
 // ===========================================================================
 //
 // Prejšnja različica strani je vsebovala tri izmišljene oglase z izmišljenimi
-// plačami. Odstranjeni so: restavracija trenutno nima odprtih mest.
+// plačami. Odstranjeni so. Spodaj je samo to, kar zares iščemo.
 // ---------------------------------------------------------------------------
 
 export interface JobPosition {
@@ -41,10 +41,24 @@ export interface JobPosition {
   type: string;
   /** Dva do trije stavki o delu */
   desc: string;
+  /** Ena ali dve vrstici (do 155 znakov) za Google in deljenje povezave. */
+  metaDesc: string;
   /** Kaj bo oseba delala */
   tasks: string[];
+  /**
+   * Kaj pričakujemo. ZDR-1 (25. člen) zahteva, da objava vsebuje pogoje za
+   * delo in rok za prijavo najmanj treh delovnih dni — zato to ni okras.
+   */
+  requirements: string[];
   /** Kaj ponujamo */
   perks: string[];
+  /** Koliko ljudi iščemo. */
+  openings: number;
+  /**
+   * Oblike dela za Google (schema.org): FULL_TIME, PART_TIME, CONTRACTOR …
+   * Naštej samo tiste, ki so napisane tudi v `type`.
+   */
+  employmentTypes: string[];
   /** Datum objave, oblika YYYY-MM-DD. */
   datePosted: string;
   /**
@@ -66,11 +80,18 @@ export interface JobPosition {
     datePosted: "2026-09-01",
     validThrough: "2026-12-01",
     desc: "Na kratko opiši delo — kaj oseba dela in v kakšni ekipi.",
+    metaDesc: "Kratek povzetek oglasa za Google, do 155 znakov.",
     tasks: [
       "Prva naloga",
       "Druga naloga",
       "Tretja naloga",
     ],
+    requirements: [
+      "Prvi pogoj",
+      "Drugi pogoj",
+    ],
+    openings: 1,
+    employmentTypes: ["FULL_TIME"],
     perks: [
       "Kaj ponujamo — na primer topel obrok med izmeno",
       "Redno mesečno izplačilo",
@@ -80,8 +101,41 @@ export interface JobPosition {
     KONEC PREDLOGE — kopiraj do tu  */
 
 export const OPEN_POSITIONS: JobPosition[] = [
-  // Trenutno ni odprtih delovnih mest.
-  // Nov oglas dodaj tako, da sem prilepiš predlogo zgoraj.
+  // Nov oglas dodaj tako, da sem prilepiš predlogo zgoraj. Ko rok mine ali
+  // sta mesti zasedeni, blok izbriši.
+  {
+    slug: "delo-v-kuhinji-in-strezbi",
+    badge: "Iščemo 2 osebi",
+    title: "Delo v kuhinji in strežbi (m/ž)",
+    pay: "po dogovoru",
+    location: "Ljubljana, center",
+    type: "Polni ali polovični delovni čas, študentsko delo ali s.p.",
+    datePosted: "2026-12-13",
+    validThrough: "2027-01-05",
+    desc: "V Šeherezadi v središču Ljubljane pripravljamo halal kebab, jufke, falafel in pizze. V ekipo vabimo dve osebi, ki radi delata z ljudmi in s hrano. Delate lahko s polnim ali polovičnim delovnim časom, prek študentskega servisa ali prek s.p. Ob prijavi napišite, katera oblika vam ustreza. Prijave sprejemamo do 5. januarja 2027.",
+    metaDesc: "Iščemo dve osebi za delo v kuhinji in strežbi v središču Ljubljane. Polni ali polovični delovni čas, študentsko delo ali s.p.",
+    tasks: [
+      "Priprava kebaba, falafla, pizz in drugih jedi z menija",
+      "Sprejem naročil, strežba gostov in delo na blagajni",
+      "Priprava naročil za prevzem in dostavo",
+      "Skrb za čistočo kuhinje, pulta in prostora za goste",
+    ],
+    requirements: [
+      "Končana osnovna šola",
+      "Osnovno znanje slovenščine za pogovor z gosti",
+      "Pripravljenost na delo v izmenah, tudi zvečer in ob koncih tedna",
+      "Zanesljivost, točnost in spoštljiv odnos do gostov in ekipe",
+      "Dovoljenje za delo v Sloveniji, če ga potrebujete",
+    ],
+    perks: [
+      "Oblika dela po vaši izbiri: polni ali polovični delovni čas, študentsko delo ali s.p.",
+      "Izkušnje so prednost, niso pa pogoj. Delo vas naučimo",
+      "Pri zaposlitvi dodatki za nočno, nedeljsko in praznično delo",
+      "Pri zaposlitvi povračilo prevoza in malice ter regres",
+    ],
+    openings: 2,
+    employmentTypes: ["FULL_TIME", "PART_TIME", "CONTRACTOR"],
+  },
 ];
 
 /** Ali imamo trenutno odprto vsaj eno mesto? */

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { hreflangZaSlug, localizedSlugUrl } from "@/i18n/urls";
+import { hreflangZaSluge, localizedSlugUrl } from "@/i18n/urls";
 import type { AppLocale } from "@/i18n/urls";
 import { SHARE_IMAGE, SITE_NAME, localeByCode } from "@/data/site";
 import { notFound } from "next/navigation";
@@ -9,7 +9,8 @@ import SiteNavbar from "@/components/SiteNavbar";
 import SiteFooter from "@/components/SiteFooter";
 import BreadcrumbJsonLd from "@/components/seo/BreadcrumbJsonLd";
 import { OPEN_POSITIONS, jobBySlug } from "@/data/jobs";
-import { LOCATIONS } from "@/data/locations";
+import { LOCATIONS, PHONE } from "@/data/locations";
+import { COMPANY } from "@/data/company";
 import styles from "@/components/careers/CareersPageContent.module.css";
 
 const BASE = "https://seherezada.net";
@@ -39,15 +40,17 @@ export async function generateMetadata({
 
   return {
     title: tm("oglasNaslov", { mesto: job.title }),
-    description: job.desc,
+    description: job.metaDesc,
     alternates: {
       canonical: url,
-      // Vseh šest jezikovnih različic te iste strani + x-default.
-      languages: hreflangZaSlug("/zaposlitev/[slug]", job.slug),
+      languages: hreflangZaSluge("/zaposlitev/[slug]", { sl: job.slug }),
     },
+    // Oglas je napisan samo v slovenščini. Na tujih straneh ga gost lahko
+    // odpre, Google pa naj pokaže eno stran, ne šest enakih.
+    robots: locale === "sl" ? undefined : { index: false, follow: true },
     openGraph: {
       title: tm("oglasOgNaslov", { mesto: job.title }),
-      description: job.desc,
+      description: job.metaDesc,
       url,
       type: "website",
       siteName: SITE_NAME,
@@ -63,6 +66,9 @@ export async function generateMetadata({
     },
   };
 }
+
+const seznam = (naslov: string, vrstice: string[]) =>
+  `<p>${naslov}:</p><ul>${vrstice.map((v) => `<li>${v}</li>`).join("")}</ul>`;
 
 export default async function JobPage({
   params,
@@ -82,6 +88,17 @@ export default async function JobPage({
 
   const loc = LOCATIONS[0];
 
+  const rok = new Intl.DateTimeFormat(locale, {
+    dateStyle: "long",
+    timeZone: "UTC",
+  }).format(new Date(job.validThrough));
+
+  const razdelki: [string, string[]][] = [
+    [t("kajBostesDelali"), job.tasks],
+    [t("kajPricakujemo"), job.requirements],
+    [t("kajPonujamo"), job.perks],
+  ];
+
   /**
    * JobPosting je eden redkih tipov, ki restavraciji prinese pravi rezultat
    * v Googlu — brezplačno oglaševanje v Google for Jobs.
@@ -95,12 +112,18 @@ export default async function JobPage({
     "@context": "https://schema.org",
     "@type": "JobPosting",
     title: job.title,
-    description: job.desc,
+    // Google zahteva celoten opis dela, ne samo uvoda — zato tudi seznami.
+    // Naslovi so slovenski, ker je slovenski tudi oglas sam.
+    description: [
+      `<p>${job.desc}</p>`,
+      seznam("Kaj boste delali", job.tasks),
+      seznam("Kaj pričakujemo", job.requirements),
+      seznam("Kaj ponujamo", job.perks),
+    ].join(""),
     datePosted: job.datePosted,
     validThrough: job.validThrough,
-    employmentType: job.type.toLowerCase().includes("študent")
-      ? "PART_TIME"
-      : "FULL_TIME",
+    employmentType: job.employmentTypes,
+    totalJobOpenings: job.openings,
     hiringOrganization: {
       "@type": "Organization",
       name: "Šeherezada",
@@ -127,51 +150,76 @@ export default async function JobPage({
           { name: job.title },
         ]}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-      />
+      {locale === "sl" && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+        />
+      )}
 
       <SiteNavbar activeRoute="zaposlitev" />
 
       <section className={styles.careersSection}>
-        <div className={styles.container}>
-          <nav aria-label="Drobtice" style={{ marginBottom: "1.5rem" }}>
-            <Link href="/zaposlitev">{t("vsaMesta")}</Link>
-          </nav>
+        <div className={styles.careersContainer}>
+          <div className={styles.singleJobView}>
+            <nav aria-label={tn("zaposlitev")} className={styles.singleNavRow}>
+              <Link href="/zaposlitev" className={styles.backBtn}>
+                {t("vsaMesta")}
+              </Link>
+            </nav>
 
-          <span>{job.badge}</span>
-          <h1>{job.title}</h1>
+            <div className={styles.singleHeaderGroup}>
+              <span className={styles.jobCategoryBadge}>{job.badge}</span>
+              <h1 className={styles.singleJobTitle}>{job.title}</h1>
+              {job.pay && (
+                <div className={styles.metaPayHighlight}>
+                  {t("placilo", { vrednost: job.pay })}
+                </div>
+              )}
+              <span className={styles.singleMetaType}>
+                {t("lokacija", { vrednost: job.location })}
+              </span>
+              <span className={styles.singleMetaType}>
+                {t("tipZaposlitve", { vrednost: job.type })}
+              </span>
+              <span className={styles.jobDeadline}>
+                {t("veljaDo")}{" "}
+                <time dateTime={job.validThrough}>{rok}</time>
+              </span>
+            </div>
 
-          <ul>
-            <li>{t("lokacija", { vrednost: job.location })}</li>
-            <li>{t("tipZaposlitve", { vrednost: job.type })}</li>
-            {job.pay && <li>{t("placilo", { vrednost: job.pay })}</li>}
-            <li>
-              {t("veljaDo")}{" "}
-              <time dateTime={job.validThrough}>{job.validThrough}</time>
-            </li>
-          </ul>
+            <p className={styles.jobDesc}>{job.desc}</p>
 
-          <p>{job.desc}</p>
+            <div className={styles.jobPageActions}>
+              <Link
+                href={{ pathname: "/zaposlitev", query: { delo: job.slug } }}
+                className={styles.btnApply}
+              >
+                {t("prijaviSe")}
+              </Link>
+              <a href={`tel:${PHONE.hr.e164}`} className={styles.hrPhoneLink}>
+                {PHONE.hr.display}
+              </a>
+              <a href={`mailto:${COMPANY.email}`} className={styles.hrLink}>
+                {COMPANY.email}
+              </a>
+            </div>
 
-          <h2>{t("kajBostesDelali")}</h2>
-          <ul>
-            {job.tasks.map((t, i) => (
-              <li key={i}>{t}</li>
-            ))}
-          </ul>
-
-          <h2>{t("kajPonujamo")}</h2>
-          <ul>
-            {job.perks.map((t, i) => (
-              <li key={i}>{t}</li>
-            ))}
-          </ul>
-
-          <p>
-            <Link href="/zaposlitev">{t("prijaviSe")}</Link>
-          </p>
+            <div className={styles.cardsGrid}>
+              {razdelki.map(([naslov, vrstice]) => (
+                <div key={naslov} className={styles.detailCard}>
+                  <h2 className={styles.detailCardTitle}>{naslov}</h2>
+                  <ul className={styles.jobBulletList}>
+                    {vrstice.map((v) => (
+                      <li key={v} className={styles.jobBulletItem}>
+                        {v}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </section>
 

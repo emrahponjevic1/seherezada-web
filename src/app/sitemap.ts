@@ -83,7 +83,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       ...objaveVJeziku(locale.code).map((post) =>
         entry(localizedSlugUrl("/blog/[slug]", post.slug, locale.code), 0.6)
       ),
-      ...OPEN_POSITIONS.map((job) =>
+      // Oglasi so napisani samo v slovenščini, zato so tu samo enkrat.
+      ...(locale.code === "sl" ? OPEN_POSITIONS : []).map((job) =>
         entry(localizedSlugUrl("/zaposlitev/[slug]", job.slug, locale.code), 0.6)
       ),
     ];

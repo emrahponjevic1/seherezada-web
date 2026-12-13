@@ -716,11 +716,11 @@
 /* Two Cards Grid */
 .cardsGrid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(3, 1fr);
   gap: 1.5rem;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 1024px) {
   .cardsGrid {
     grid-template-columns: 1fr;
   }
@@ -1203,4 +1203,48 @@
 
 .jobFullPageLink a:hover {
   border-bottom-color: #ea580c;
+}
+
+/* Napaka pri pošiljanju prijave — enaka kot pri kontaktnem obrazcu. */
+.formError {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 16px;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 16px;
+  color: #991b1b;
+  font-family: inherit;
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+.formError strong {
+  font-weight: 700;
+  color: #7f1d1d;
+}
+
+.submitBtn:disabled {
+  opacity: 0.65;
+  cursor: default;
+  transform: none;
+}
+
+/* Samostojna stran oglasa: oznaka, rok in gumb za prijavo */
+.jobCategoryBadge {
+  align-self: flex-start;
+}
+
+.jobDeadline {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #57534e;
+}
+
+.jobPageActions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.5rem;
 }

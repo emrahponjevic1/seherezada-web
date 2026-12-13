@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { useTranslations } from "next-intl";
+import { useLocale, useTranslations } from "next-intl";
 import { PHONE } from "@/data/locations";
 import { Link } from "@/i18n/navigation";
 import styles from "./CareersPageContent.module.css";
@@ -175,6 +175,10 @@ const PhoneSvg = ({ size = 16 }: { size?: number }) => (
 export default function CareersPageContent() {
   // Besedila so v messages/<jezik>.json pod ključem "karieraStran".
   const t = useTranslations("karieraStran");
+  const tOglas = useTranslations("oglasStran");
+  // Besedila o napaki so ista kot pri kontaktnem obrazcu — pot je ista.
+  const tKontakt = useTranslations("kontaktStran");
+  const jezik = useLocale();
 
   const [activeAccordionId, setActiveAccordionId] = useState<string | null>(null);
   const [selectedJobId, setSelectedJobId] = useState<string | null>(null);
@@ -184,6 +188,9 @@ export default function CareersPageContent() {
   // Form submission feedback
   const [modalSubmitted, setModalSubmitted] = useState(false);
   const [singleSubmitted, setSingleSubmitted] = useState(false);
+  const [posiljam, setPosiljam] = useState(false);
+  /** Ključ napake za prikaz kandidatu, ali null, kadar je vse v redu. */
+  const [napaka, setNapaka] = useState<string | null>(null);
 
   // Check URL query parameters or hash on initial mount
   useEffect(() => {
@@ -244,6 +251,7 @@ export default function CareersPageContent() {
   const handleOpenSingleJob = (jobId: string) => {
     setSelectedJobId(jobId);
     setSingleSubmitted(false);
+    setNapaka(null);
     if (typeof window !== "undefined") {
       window.history.pushState({ view: "single", jobId }, "", `?delo=${jobId}`);
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -276,6 +284,7 @@ export default function CareersPageContent() {
   const handleOpenModal = (job: JobPosition) => {
     setModalJob(job);
     setModalSubmitted(false);
+    setNapaka(null);
   };
 
   // Close Modal
@@ -284,18 +293,94 @@ export default function CareersPageContent() {
     setModalSubmitted(false);
   };
 
-  const handleModalSubmit = (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    setModalSubmitted(true);
-    setTimeout(() => {
-      handleCloseModal();
-    }, 2800);
+  // ------------------------------------------------------------------------
+  // ODDAJA PRIJAVE
+  //
+  // Prej sta oba obrazca samo pokazala "uspešno poslano", poslano pa ni bilo
+  // nič — ista napaka kot nekoč pri kontaktnem obrazcu. Zdaj gre prijava na
+  // /api/kontakt, potrdilo pa se pokaže SAMO, če je pošta res odšla.
+  // ------------------------------------------------------------------------
+  const posljiPrijavo = async (obrazec: HTMLFormElement, job: JobPosition) => {
+    const polja = new FormData(obrazec);
+    const polje = (ime: string) => String(polja.get(ime) ?? "").trim();
+
+    setPosiljam(true);
+    setNapaka(null);
+
+    try {
+      const odgovor = await fetch("/api/kontakt", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          vrsta: "zaposlitev",
+          name: polje("name"),
+          email: polje("email"),
+          phone: polje("phone"),
+          subject: job.title,
+          location: job.location,
+          // Sporočilo je za kandidata neobvezno, strežnik pa ga zahteva.
+          message: polje("message") || "(Kandidat ni dodal sporočila.)",
+          podjetje: polje("podjetje"),
+          locale: jezik,
+        }),
+      });
+
+      if (odgovor.ok) return true;
+
+      const telo = await odgovor.json().catch(() => ({}));
+      setNapaka(
+        telo?.napaka === "podatki" || telo?.napaka === "prepogosto"
+          ? telo.napaka
+          : "splosno"
+      );
+    } catch {
+      setNapaka("splosno");
+    } finally {
+      setPosiljam(false);
+    }
+    return false;
   };
 
-  const handleSingleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
+  const handleModalSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    setSingleSubmitted(true);
+    if (!modalJob || posiljam) return;
+    if (await posljiPrijavo(e.currentTarget, modalJob)) setModalSubmitted(true);
   };
+
+  const handleSingleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    if (!currentSingleJob || posiljam) return;
+    if (await posljiPrijavo(e.currentTarget, currentSingleJob))
+      setSingleSubmitted(true);
+  };
+
+  /** Polje vaba (človek ga ne vidi, bot ga izpolni) in obvestilo o napaki. */
+  const vabaInNapaka = (
+    <>
+      <div
+        aria-hidden="true"
+        style={{ position: "absolute", left: "-9999px", top: "auto", height: 0, overflow: "hidden" }}
+      >
+        <label>
+          Podjetje
+          <input name="podjetje" type="text" tabIndex={-1} autoComplete="off" />
+        </label>
+      </div>
+
+      {napaka && (
+        <div role="alert" className={styles.formError}>
+          <strong>{tKontakt("napakaNaslov")}</strong>
+          <span>
+            {napaka === "podatki"
+              ? tKontakt("napakaPodatki")
+              : napaka === "prepogosto"
+              ? tKontakt("napakaPrepogosto")
+              : tKontakt("napakaSplosno", { telefon: PHONE.hr.display })}
+          </span>
+        </div>
+      )}
+    </>
+  );
 
   const currentSingleJob = JOBS_DATA.find((j) => j.slug === selectedJobId);
 
@@ -373,7 +458,11 @@ export default function CareersPageContent() {
                         >
                           <div className={styles.jobTitleCol}>
                             <span className={styles.jobTitle}>{job.title}</span>
-                            <span className={styles.desktopPayTag}>{job.pay}</span>
+                            {job.pay && (
+                              <span className={styles.desktopPayTag}>
+                                {tOglas("placilo", { vrednost: job.pay })}
+                              </span>
+                            )}
                           </div>
 
                           <div className={styles.jobLocationCol}>
@@ -408,9 +497,11 @@ export default function CareersPageContent() {
                           <h3 className={styles.mobileJobTitle}>{job.title}</h3>
 
                           {/* 2. Salary Row */}
-                          <div className={styles.mobileSalaryText}>
-                            {job.pay}
-                          </div>
+                          {job.pay && (
+                            <div className={styles.mobileSalaryText}>
+                              {tOglas("placilo", { vrednost: job.pay })}
+                            </div>
+                          )}
 
                           {/* 3. Type Row */}
                           <div className={styles.mobileTypeText}>
@@ -465,7 +556,20 @@ export default function CareersPageContent() {
                             </div>
 
                             <div className={styles.jobSectionBlock}>
-                              <span className={styles.jobSectionTitle}>• Kaj nudimo:</span>
+                              <span className={styles.jobSectionTitle}>
+                                • {tOglas("kajPricakujemo")}:
+                              </span>
+                              <ul className={styles.jobBulletList}>
+                                {job.requirements.map((pogoj, idx) => (
+                                  <li key={idx} className={styles.jobBulletItem}>
+                                    {pogoj}
+                                  </li>
+                                ))}
+                              </ul>
+                            </div>
+
+                            <div className={styles.jobSectionBlock}>
+                              <span className={styles.jobSectionTitle}>• {t("kajPonujamo")}</span>
                               <ul className={styles.jobBulletList}>
                                 {job.perks.map((perk, idx) => (
                                   <li key={idx} className={styles.jobBulletItem}>
@@ -540,9 +644,11 @@ export default function CareersPageContent() {
                 </h1>
 
                 {/* Plača */}
-                <div className={styles.metaPayHighlight}>
-                  {currentSingleJob.pay}
-                </div>
+                {currentSingleJob.pay && (
+                  <div className={styles.metaPayHighlight}>
+                    {tOglas("placilo", { vrednost: currentSingleJob.pay })}
+                  </div>
+                )}
 
                 {/* Lokacija & Tip zaposlitve v istem redu */}
                 <div className={styles.singleSubMetaRow}>
@@ -578,6 +684,20 @@ export default function CareersPageContent() {
                   </ul>
                 </div>
 
+                <div className={styles.detailCard}>
+                  <span className={styles.detailCardTitle}>
+                    <CheckCircleSvg size={18} />
+                    <span>{tOglas("kajPricakujemo")}:</span>
+                  </span>
+                  <ul className={styles.jobBulletList}>
+                    {currentSingleJob.requirements.map((pogoj, idx) => (
+                      <li key={idx} className={styles.jobBulletItem}>
+                        {pogoj}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
                 <div className={`${styles.detailCard} ${styles.detailCardPerks}`}>
                   <span className={styles.detailCardTitle}>
                     <GiftSvg size={18} />
@@ -599,7 +719,7 @@ export default function CareersPageContent() {
                   <span className={styles.formOverline}>{t("obrazecOverline")}</span>
                   <h3 className={styles.formTitle}>{t("obrazecNaslov")}</h3>
                   <p className={styles.formSub}>
-                    Po oddaji vas bomo kontaktirali v roku 24 ur.
+                    {t("modalPodnaslov")}
                   </p>
                 </div>
 
@@ -617,6 +737,8 @@ export default function CareersPageContent() {
                           type="text"
                           required
                           placeholder={t("poljeImeDrzalo")}
+                          name="name"
+                          autoComplete="name"
                           className={styles.inputField}
                         />
                       </div>
@@ -626,6 +748,8 @@ export default function CareersPageContent() {
                           type="tel"
                           required
                           placeholder={t("poljeTelefonDrzalo")}
+                          name="phone"
+                          autoComplete="tel"
                           className={styles.inputField}
                         />
                       </div>
@@ -637,6 +761,8 @@ export default function CareersPageContent() {
                         type="email"
                         required
                         placeholder={t("poljeEpostaDrzalo")}
+                        name="email"
+                        autoComplete="email"
                         className={styles.inputField}
                       />
                     </div>
@@ -645,13 +771,16 @@ export default function CareersPageContent() {
                       <label className={styles.inputLabel}>{t("poljeSporocilo")}</label>
                       <textarea
                         rows={3}
+                        name="message"
                         placeholder={t("poljeSporociloDrzalo")}
                         className={styles.inputField}
                       />
                     </div>
 
-                    <button type="submit" className={styles.submitBtn}>
-                      {t("posljiPrijavo")}
+                    {vabaInNapaka}
+
+                    <button type="submit" disabled={posiljam} className={styles.submitBtn}>
+                      {posiljam ? tKontakt("posiljanje") : t("posljiPrijavo")}
                     </button>
                   </form>
                 )}
@@ -758,6 +887,8 @@ export default function CareersPageContent() {
                     type="text"
                     required
                     placeholder={t("poljeImeDrzalo")}
+                    name="name"
+                    autoComplete="name"
                     className={styles.inputField}
                   />
                 </div>
@@ -769,6 +900,8 @@ export default function CareersPageContent() {
                       type="tel"
                       required
                       placeholder={t("poljeTelefonDrzalo")}
+                      name="phone"
+                      autoComplete="tel"
                       className={styles.inputField}
                     />
                   </div>
@@ -778,6 +911,8 @@ export default function CareersPageContent() {
                       type="email"
                       required
                       placeholder={t("poljeEpostaDrzalo")}
+                      name="email"
+                      autoComplete="email"
                       className={styles.inputField}
                     />
                   </div>
@@ -803,13 +938,16 @@ export default function CareersPageContent() {
                   <label className={styles.inputLabel}>{t("poljeIzkusnje")}</label>
                   <textarea
                     rows={3}
+                    name="message"
                     placeholder={t("poljeIzkusnjeDrzalo")}
                     className={styles.inputField}
                   />
                 </div>
 
-                <button type="submit" className={styles.submitBtn}>
-                  {t("oddajPrijavo")}
+                {vabaInNapaka}
+
+                <button type="submit" disabled={posiljam} className={styles.submitBtn}>
+                  {posiljam ? tKontakt("posiljanje") : t("oddajPrijavo")}
                 </button>
               </form>
             )}

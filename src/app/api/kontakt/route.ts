@@ -74,6 +74,9 @@ export async function POST(req: Request) {
   const zadeva = brezGlave(niz("subject")).slice(0, 60);
   const lokacija = brezGlave(niz("location")).slice(0, 60);
   const sporocilo = niz("message").trim().slice(0, NAJVEC.sporocilo);
+  // Prijave za delo gredo po isti poti, v predalu pa se morajo ločiti od
+  // vprašanj gostov, da se katera ne izgubi.
+  const jePrijava = niz("vrsta") === "zaposlitev";
 
   // Na šestjezični strani je koristno vedeti, v katerem jeziku je gost bral —
   // odgovor mu potem napišemo v istem.
@@ -145,7 +148,9 @@ export async function POST(req: Request) {
       from: `"${COMPANY.brandName} — spletni obrazec" <${COMPANY.email}>`,
       to: COMPANY.email,
       replyTo: `"${ime}" <${email}>`,
-      subject: `Sporočilo s spletne strani — ${ime}`,
+      subject: jePrijava
+        ? `Prijava za delo — ${ime}`
+        : `Sporočilo s spletne strani — ${ime}`,
       text:
         vrstice.map(([k, v]) => `${k}: ${v}`).join("\n") +
         `\n\nSporočilo:\n${sporocilo}\n`,
@@ -155,7 +160,9 @@ export async function POST(req: Request) {
     <tr>
       <td style="background:#1c1917;padding:20px 24px">
         <div style="color:#f59e0b;font-size:11px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase">${COMPANY.brandName}</div>
-        <div style="color:#ffffff;font-size:19px;font-weight:700;margin-top:4px">Novo sporočilo s spletne strani</div>
+        <div style="color:#ffffff;font-size:19px;font-weight:700;margin-top:4px">${
+        jePrijava ? "Nova prijava za delo" : "Novo sporočilo s spletne strani"
+      }</div>
       </td>
     </tr>
     <tr>
@@ -188,14 +195,14 @@ export async function POST(req: Request) {
     <tr>
       <td style="padding:16px 24px 22px">
         <div style="background:#ecfdf5;border:1px solid #a7f3d0;border-radius:12px;padding:12px 14px;font-size:13px;color:#065f46;line-height:1.5">
-          Odgovorite kar na to sporočilo — šlo bo naravnost gostu na
+          Odgovorite kar na to sporočilo — šlo bo naravnost ${jePrijava ? "kandidatu" : "gostu"} na
           <b style="color:#047857">${pobegni(email)}</b>.
         </div>
       </td>
     </tr>
   </table>
   <div style="max-width:560px;margin:12px auto 0;text-align:center;color:#a8a29e;font-size:11px">
-    Poslano prek kontaktnega obrazca na ${COMPANY.email}
+    Poslano prek ${jePrijava ? "obrazca za zaposlitev" : "kontaktnega obrazca"} na ${COMPANY.email}
   </div>
 </div>`,
     });
