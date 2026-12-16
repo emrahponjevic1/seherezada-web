@@ -219,9 +219,8 @@ export function locationById(id: LocationId): LocationCore {
  */
 export const PHONE = {
   restaurant: { display: "+386 69 314 316", e164: "+38669314316" },
-  hr: { display: "+386 64 183 155", e164: "+38664183155" },
-  hr2: { display: "+386 69 829 519", e164: "+38669829519" },
+  hr: { display: "+386 69 829 519", e164: "+38669829519" },
 } as const;
 
-/** Obe številki za kandidate, v vrstnem redu prikaza na strani Zaposlitev. */
-export const PHONES_HR = [PHONE.hr, PHONE.hr2] as const;
+/** Številke za kandidate, v vrstnem redu prikaza na strani Zaposlitev. */
+export const PHONES_HR = [PHONE.hr] as const;
