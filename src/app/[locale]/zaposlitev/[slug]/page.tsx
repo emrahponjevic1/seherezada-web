@@ -48,6 +48,7 @@ export async function generateMetadata({
     return { title: tm("oglasNiNajden") };
   const job = oglasVJeziku(osnova, locale);
   const jeziki = jezikiOglasa(osnova);
+  const slika = job.shareImage ?? SHARE_IMAGE;
 
   // Kanonični naslov kaže na to stran v tem jeziku, ne na slovensko.
   const url = localizedSlugUrl("/zaposlitev/[slug]", job.slug, locale as AppLocale);
@@ -76,12 +77,18 @@ export async function generateMetadata({
       locale: localeByCode(locale).og,
       images: [
         {
-          url: SHARE_IMAGE.src,
-          width: SHARE_IMAGE.width,
-          height: SHARE_IMAGE.height,
-          alt: tm("ogSlikaOpis"),
+          url: slika.src,
+          width: slika.width,
+          height: slika.height,
+          alt: job.shareImage ? job.title : tm("ogSlikaOpis"),
         },
       ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: tm("oglasOgNaslov", { mesto: job.title }),
+      description: job.metaDesc,
+      images: [slika.src],
     },
   };
 }
@@ -216,8 +223,12 @@ export default async function JobPage({
                 {t("tipZaposlitve", { vrednost: job.type })}
               </span>
               <span className={styles.jobDeadline}>
-                {t("veljaDo")}{" "}
-                <time dateTime={job.validThrough}>{rok}</time>
+                {job.deadlineText ?? (
+                  <>
+                    {t("veljaDo")}{" "}
+                    <time dateTime={job.validThrough}>{rok}</time>
+                  </>
+                )}
               </span>
             </div>
 
