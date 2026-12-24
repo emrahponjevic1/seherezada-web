@@ -236,6 +236,8 @@
     "lokacijeOpis": "Halal kebab, falafel i pizza u centru Ljubljane. Trubarjeva 31 i Slovenska 55 — adrese, radno vrijeme i kako doći."
   },
   "meniStran": {
+    "falafelNaslov": "Koji falafel izabrati?",
+    "falafelOpis": "Falafel u lepinji sa salatom i tahinijem košta {cena}, a na studentski bon doplaćuješ {doplacilo}. Falafel XL ({cenaXl}) je veća porcija s dodatnim povrćem i humusom. Falafel tanjir ({cenaKroznik}) dobiješ s pomfritom, salatom i pita hljebom. Na bon je samo obični falafel.",
     "vodniZnak": "MENI",
     "oznakaPoglavja": "JELOVNIK I PONUDA",
     "naslov": "Povoljna halal hrana u Ljubljani — meni i cijene",
@@ -611,8 +613,9 @@
     "urnikOpomba": "Kuhinja radi do zatvaranja — posljednju narudžbu primamo nekoliko minuta prije.",
     "kajTuDobis": "Šta ovdje dobiješ",
     "boniOznaka": "Studentski boni",
-    "boniOpis": "Na ovoj lokaciji dostupno je <b>{stevilo} jela</b> s našeg menija. Za doplatu od <b>{doplacilo}</b> dobiješ glavno jelo, salatu, jabuku i piće.",
+    "boniOpis": "Na bon možeš izabrati jela koja su na meniju označena s „<b>Na bon</b>“. Za doplatu od <b>{doplacilo}</b> dobiješ glavno jelo, salatu, jabuku i piće.",
     "poglejMeni": "Pogledaj cijeli meni",
+    "poglejFalafel": "Pogledaj falafel",
     "kakoPrides": "Kako doći do nas",
     "kakoPridesUvod": "Lokal je u centru grada, pa je put najbrži pješke ili gradskim autobusom.",
     "prevozAvtobus": "Autobusom",

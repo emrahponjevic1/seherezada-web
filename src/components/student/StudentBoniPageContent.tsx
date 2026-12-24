@@ -731,6 +731,8 @@ export default function StudentBoniPageContent() {
                   </div>
 
                   <p className={styles.dishCardDesc}>{dish.desc}</p>
+                  {/* Npr. "Na voljo samo na Trubarjevi 31." — isto opombo ima meni. */}
+                  {dish.note && <p className={styles.dishCardNote}>{dish.note}</p>}
 
                   <div className={styles.dishCardPriceFooter}>
                     <div className={styles.priceBlock}>

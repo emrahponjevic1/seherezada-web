@@ -250,6 +250,8 @@
     }
   },
   "meniStran": {
+    "falafelNaslov": "Quale falafel scegliere?",
+    "falafelOpis": "Il falafel nel pane piatto con insalata e tahini costa {cena}; con il buono studenti paghi un supplemento di {doplacilo}. Il Falafel XL ({cenaXl}) è una porzione più grande con più verdure e hummus. Il piatto di falafel ({cenaKroznik}) è servito con patatine, insalata e pane pita. Con il buono è disponibile solo il falafel normale.",
     "vodniZnak": "MENÙ",
     "oznakaPoglavja": "MENÙ E OFFERTA",
     "naslov": "Menù e prezzi — cibo halal conveniente a Lubiana",
@@ -308,8 +310,9 @@
     "urnikOpomba": "La cucina lavora fino alla chiusura — l’ultimo ordine si accetta pochi minuti prima.",
     "kajTuDobis": "Che cosa trovate qui",
     "boniOznaka": "Buoni studenti",
-    "boniOpis": "In questa sede sono disponibili <b>{stevilo} piatti</b> del nostro menù. Con un supplemento di <b>{doplacilo}</b> ricevi un piatto principale, insalata, una mela e una bevanda.",
+    "boniOpis": "Con il buono puoi scegliere i piatti contrassegnati con «<b>Con buono</b>» nel menù. Con un supplemento di <b>{doplacilo}</b> ricevi un piatto principale, insalata, una mela e una bevanda.",
     "poglejMeni": "Guarda il menù completo",
+    "poglejFalafel": "Guarda i falafel",
     "kakoPrides": "Come raggiungerci",
     "kakoPridesUvod": "Siamo in centro città: il modo più veloce per arrivare è a piedi o con l’autobus urbano.",
     "prevozAvtobus": "In autobus",

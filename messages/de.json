@@ -250,6 +250,8 @@
     }
   },
   "meniStran": {
+    "falafelNaslov": "Welches Falafel passt zu dir?",
+    "falafelOpis": "Falafel im Fladenbrot mit Salat und Tahini kostet {cena}, mit Studentenbon zahlst du {doplacilo} zu. Falafel XL ({cenaXl}) ist eine größere Portion mit extra Gemüse und Hummus. Den Falafel-Teller ({cenaKroznik}) bekommst du mit Pommes, Salat und Pitabrot. Auf Bon gibt es nur das normale Falafel.",
     "vodniZnak": "KARTE",
     "oznakaPoglavja": "SPEISEKARTE & ANGEBOT",
     "naslov": "Speisekarte und Preise — preiswertes Halal-Essen in Ljubljana",
@@ -308,8 +310,9 @@
     "urnikOpomba": "Die Küche arbeitet bis Ladenschluss — die letzte Bestellung nehmen wir wenige Minuten davor an.",
     "kajTuDobis": "Was es hier gibt",
     "boniOznaka": "Studentenbons",
-    "boniOpis": "An diesem Standort gibt es <b>{stevilo} Gerichte</b> von unserer Karte. Für eine Zuzahlung von <b>{doplacilo}</b> bekommst du ein Hauptgericht, Salat, einen Apfel und ein Getränk.",
+    "boniOpis": "Mit dem Bon kannst du alle Gerichte wählen, die auf der Speisekarte mit „<b>Auf Bon</b>“ gekennzeichnet sind. Für eine Zuzahlung von <b>{doplacilo}</b> bekommst du ein Hauptgericht, Salat, einen Apfel und ein Getränk.",
     "poglejMeni": "Ganze Speisekarte ansehen",
+    "poglejFalafel": "Falafel ansehen",
     "kakoPrides": "So finden Sie uns",
     "kakoPridesUvod": "Wir sind im Stadtzentrum, am schnellsten kommen Sie zu Fuß oder mit dem Stadtbus.",
     "prevozAvtobus": "Mit dem Bus",

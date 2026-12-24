@@ -16,7 +16,6 @@ import {
   locationBySlug,
   PHONE,
 } from "@/data/locations";
-import { itemsForLocation } from "@/components/menu/MenuData";
 import { groupHours } from "@/lib/hours";
 
 const BASE = "https://seherezada.net";
@@ -99,7 +98,6 @@ export default async function LocationPage({
   const loc = locationBySlug(slug);
   if (!loc) notFound();
 
-  const dishes = itemsForLocation(loc.id);
   const other = LOCATIONS.find((l) => l.id !== loc.id)!;
 
   /**
@@ -172,7 +170,6 @@ export default async function LocationPage({
       <LocationPageContent
         loc={loc}
         slug={slug}
-        dishCount={dishes.length}
         other={{
           name: other.name,
           slug: LOCATION_SLUG[other.id],

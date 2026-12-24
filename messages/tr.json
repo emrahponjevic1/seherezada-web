@@ -236,6 +236,8 @@
     "lokacijeOpis": "Ljubljana merkezinde helal döner, falafel ve pizza. Trubarjeva 31 ve Slovenska 55 — adresler, çalışma saatleri ve nasıl gelinir."
   },
   "meniStran": {
+    "falafelNaslov": "Hangi falafeli seçmeli?",
+    "falafelOpis": "Pide ekmeğinde salatalı ve tahinli falafel {cena}; öğrenci fişiyle {doplacilo} fark ödersin. Falafel XL ({cenaXl}), ekstra sebze ve humuslu daha büyük bir porsiyondur. Falafel Tabağı ({cenaKroznik}) patates kızartması, salata ve pideyle gelir. Fişle yalnızca normal falafel alınabilir.",
     "vodniZnak": "MENÜ",
     "oznakaPoglavja": "YEMEK LİSTESİ VE FİYATLAR",
     "naslov": "Ljubljana'da uygun fiyatlı helal yemek — menü ve fiyatlar",
@@ -611,8 +613,9 @@
     "urnikOpomba": "Mutfak kapanışa kadar çalışır — son siparişi birkaç dakika öncesinde alırız.",
     "kajTuDobis": "Burada ne bulursun",
     "boniOznaka": "Öğrenci fişleri",
-    "boniOpis": "Bu şubede menümüzden <b>{stevilo} yemek</b> bulunur. <b>{doplacilo}</b> fark ödeyerek ana yemek, salata, elma ve içecek alırsın.",
+    "boniOpis": "Fişle, menüde “<b>Fişe dahil</b>” işaretli yemekleri seçebilirsin. <b>{doplacilo}</b> fark ödeyerek ana yemek, salata, elma ve içecek alırsın.",
     "poglejMeni": "Tüm menüye bak",
+    "poglejFalafel": "Falafele bak",
     "kakoPrides": "Bize nasıl gelirsin",
     "kakoPridesUvod": "Şube şehir merkezinde, bu yüzden en hızlı yol yürüyerek ya da şehir otobüsüyle.",
     "prevozAvtobus": "Otobüsle",

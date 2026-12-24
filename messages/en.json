@@ -236,6 +236,8 @@
     }
   },
   "meniStran": {
+    "falafelNaslov": "Which falafel should you choose?",
+    "falafelOpis": "Falafel in flatbread with salad and tahini costs {cena}, or a {doplacilo} surcharge with a student voucher. Falafel XL ({cenaXl}) is a larger portion with extra vegetables and hummus. The falafel platter ({cenaKroznik}) comes with fries, salad and pita bread. Only the regular falafel is available on the voucher.",
     "vodniZnak": "MENU",
     "oznakaPoglavja": "MENU & OFFER",
     "naslov": "Menu and prices — affordable halal food in Ljubljana",
@@ -833,8 +835,9 @@
     "urnikOpomba": "The kitchen works until closing — the last order is taken a few minutes before.",
     "kajTuDobis": "What you get here",
     "boniOznaka": "Student vouchers",
-    "boniOpis": "At this location <b>{stevilo} dishes</b> from our menu are available. For a <b>{doplacilo}</b> surcharge you get a main dish, salad, an apple and a drink.",
+    "boniOpis": "With a voucher you can choose any dish marked “<b>On voucher</b>” on our menu. For a <b>{doplacilo}</b> surcharge you get a main dish, salad, an apple and a drink.",
     "poglejMeni": "See the full menu",
+    "poglejFalafel": "See the falafel",
     "kakoPrides": "How to get here",
     "kakoPridesUvod": "We are in the city centre, so the quickest way here is on foot or by city bus.",
     "prevozAvtobus": "By bus",

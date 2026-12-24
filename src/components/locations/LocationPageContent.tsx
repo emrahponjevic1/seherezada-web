@@ -58,12 +58,10 @@ const Ikona = {
 
 export default function LocationPageContent({
   loc: locSurovi,
-  dishCount,
   other,
 }: {
   loc: LocationCore;
   slug: string;
-  dishCount: number;
   other: { name: string; slug: string; street: string; city: string };
 }) {
   // Besedila so v messages/<jezik>.json pod ključem "lokacijaStran".
@@ -121,6 +119,9 @@ export default function LocationPageContent({
                 </a>
                 <Link href="/meni" className={styles.btnGhost}>
                   {t("meniInCene")}
+                </Link>
+                <Link href={{ pathname: "/meni", hash: "falafel" }} className={styles.btnGhost}>
+                  {t("poglejFalafel")}
                 </Link>
               </div>
             </div>
@@ -216,7 +217,6 @@ export default function LocationPageContent({
                 <span className={styles.bonLabel}>{t("boniOznaka")}</span>
                 <p>
                   {t.rich("boniOpis", {
-                    stevilo: dishCount,
                     doplacilo: `${STUDENT_BON.surcharge.toFixed(2).replace(".", ",")} €`,
                     b: (chunks) => <strong>{chunks}</strong>,
                   })}

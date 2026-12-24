@@ -1,6 +1,7 @@
 import { LOCATIONS, LOCATION_SLUG, PHONE } from "@/data/locations";
 import { groupHours } from "@/lib/hours";
 import { COMPANY } from "@/data/company";
+import { SOCIAL } from "@/data/social";
 import { LOGO, SHARE_IMAGE, SITE_NAME, SITE_URL, absoluteUrl } from "@/data/site";
 import { localizedUrl } from "@/i18n/urls";
 import type { AppLocale } from "@/i18n/urls";
@@ -38,8 +39,12 @@ export default function OrganizationJsonLd({ locale }: { locale: AppLocale }) {
      * Povezava na Google Business Profila obeh lokalov. S tem Googlu
      * povemo, da sta ta stran in profila na zemljevidu isti posel — prej
      * je to moral ugibati. Odkrito v neodvisni reviziji (6C.5).
+     * Enako velja za družbena omrežja; prazna se izpustijo.
      */
-    sameAs: LOCATIONS.map((loc) => loc.googleProfileUrl),
+    sameAs: [
+      ...LOCATIONS.map((loc) => loc.googleProfileUrl),
+      ...Object.values(SOCIAL).map((s) => s.url).filter(Boolean),
+    ],
     /**
      * Meni ima svojo oznako na /meni s svojim @id. Prej sta stali druga ob
      * drugi in Google ni vedel, da sta povezani (6C.2).

@@ -1061,6 +1061,14 @@
   flex-grow: 1;
 }
 
+.dishCardNote {
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: #57534e;
+  margin: -0.6rem 0 1rem;
+}
+
 .dishCardPriceFooter {
   display: flex;
   align-items: center;
@@ -1082,10 +1090,13 @@
   font-weight: 600;
 }
 
+/* Znesek se nikoli ne prelomi ("2,55" / "€"). Če na ozkem telefonu zmanjka
+   prostora, gre v novo vrsto napis "na bon". */
 .priceMainRow {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
-  gap: 0.35rem;
+  gap: 0.1rem 0.35rem;
 }
 
 .priceSurcharge {
@@ -1095,6 +1106,7 @@
   letter-spacing: -0.03em;
   line-height: 1.1;
   font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .priceSubtext {
@@ -1204,6 +1216,11 @@
     overflow: hidden;
   }
 
+  .dishCardNote {
+    font-size: 0.76rem;
+    margin: -0.15rem 0 0.4rem;
+  }
+
   .dishCardPriceFooter {
     padding-top: 0;
     border-top: none;
@@ -1297,9 +1314,15 @@
     overflow: hidden;
   }
 
+  .dishCardNote {
+    font-size: 0.76rem;
+    margin: -0.15rem 0 0.4rem;
+  }
+
   .dishCardPriceFooter {
     padding-top: 0;
     border-top: none;
+    gap: 0.45rem;
   }
 
   .priceOldRow {

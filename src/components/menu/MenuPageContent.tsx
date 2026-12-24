@@ -110,6 +110,27 @@ export default function MenuPageContent() {
 
   const doplacilo = `${STUDENT_BON.surcharge.toFixed(2).replace(".", ",")} €`;
 
+  // Cene v besedilu o falaflu pridejo iz MENU_ITEMS (7, 8, 9 = številke s
+  // table), da se ob spremembi cene popravi samo MenuData.ts.
+  const cenaJedi = (id: number) => {
+    const cena = MENU_ITEMS.find((i) => i.id === id)!.price;
+    return `${Number.isInteger(cena) ? cena : cena.toFixed(2).replace(".", ",")} €`;
+  };
+  const uvodSkupine = (id: string) =>
+    id === "falafel" && menuType === "regular" ? (
+      <div className={styles.categoryIntro}>
+        <h3 className={styles.categoryIntroTitle}>{t("falafelNaslov")}</h3>
+        <p className={styles.categoryIntroText}>
+          {t("falafelOpis", {
+            cena: cenaJedi(7),
+            cenaXl: cenaJedi(8),
+            cenaKroznik: cenaJedi(9),
+            doplacilo,
+          })}
+        </p>
+      </div>
+    ) : null;
+
   const [menuType, setMenuType] = useState<"regular" | "student" | "vegi">("regular");
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [layoutMode, setLayoutMode] = useState<"grid" | "list">("grid");
@@ -203,6 +224,26 @@ export default function MenuPageContent() {
     window.addEventListener("resize", updateScrollIndicator);
     return () => window.removeEventListener("resize", updateScrollIndicator);
   }, [menuType]);
+
+  // Povezava /meni#falafel: na telefonu se postavitev po nalaganju zamenja iz
+  // mreže v seznam. Kartice se pri tem krčijo še kake četrt sekunde, zato skok
+  // brskalnika zgreši razdelek — naslov ostane pod navigacijo. Dokler se
+  // postavitev ne umiri, razdelek držimo na mestu.
+  useEffect(() => {
+    if (!isMounted) return;
+    const id = window.location.hash.slice(1);
+    const razdelek = MENU_CATEGORIES.some((c) => c.id === id) ? document.getElementById(id) : null;
+    if (!razdelek) return;
+
+    const konec = performance.now() + 500;
+    let zahtevek = 0;
+    const poravnaj = () => {
+      razdelek.scrollIntoView({ behavior: "instant", block: "start" });
+      if (performance.now() < konec) zahtevek = requestAnimationFrame(poravnaj);
+    };
+    poravnaj();
+    return () => cancelAnimationFrame(zahtevek);
+  }, [isMounted]);
 
   // Lock body scroll when modal is open
   useEffect(() => {
@@ -484,8 +525,9 @@ export default function MenuPageContent() {
         ) : layoutMode === "grid" ? (
           /* 1. GRID LAYOUT — razvrščeno po kategorijah, vsaka s svojim <h2> */
           skupineJedi().map((skupina) => (
-          <section key={skupina.id} className={styles.categorySection}>
+          <section key={skupina.id} id={skupina.id} className={styles.categorySection}>
             <h2 className={styles.categoryHeading}>{skupina.label}</h2>
+            {uvodSkupine(skupina.id)}
             <div className={styles.gridContainer}>
             {skupina.jedi.map((item) => { const i = skupina.indeks(item); return (
               <article key={item.id} className={styles.gridCard}>
@@ -585,8 +627,9 @@ export default function MenuPageContent() {
         ) : (
           /* 2. LIST / BENTO LAYOUT — ista razvrstitev kot pri mreži */
           skupineJedi().map((skupina) => (
-          <section key={skupina.id} className={styles.categorySection}>
+          <section key={skupina.id} id={skupina.id} className={styles.categorySection}>
             <h2 className={styles.categoryHeading}>{skupina.label}</h2>
+            {uvodSkupine(skupina.id)}
             <div className={styles.listContainer}>
             {skupina.jedi.map((item) => { const i = skupina.indeks(item); return (
               <article key={item.id} className={styles.listCard}>

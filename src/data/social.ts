@@ -18,7 +18,7 @@
 // prilepi v `url`. V `oznaka` napiši, kako naj piše ob ikoni — uporabniško
 // ime ali ime strani. Ikona se pojavi sama, v nogi in na strani Kontakt.
 //
-//   instagram: { url: "https://www.instagram.com/seherezada_si/", oznaka: "@seherezada_si" }
+//   instagram: { url: "https://www.instagram.com/seherezada_slo/", oznaka: "@seherezada_slo" }
 //
 // Oznaka NI prevod: uporabniško ime je enako v vseh šestih jezikih, zato je
 // tu, med podatki, in ne v messages/<jezik>.json.
@@ -32,9 +32,9 @@ export interface SocialNetwork {
 }
 
 export const SOCIAL: Record<"instagram" | "facebook" | "tiktok", SocialNetwork> = {
-  instagram: { url: "", oznaka: "" },
-  facebook: { url: "", oznaka: "" },
-  tiktok: { url: "", oznaka: "" },
+  instagram: { url: "https://www.instagram.com/seherezada_slo/", oznaka: "@seherezada_slo" },
+  facebook: { url: "https://www.facebook.com/seherezadaslo", oznaka: "seherezadaslo" },
+  tiktok: { url: "https://www.tiktok.com/@seherezada_slo", oznaka: "@seherezada_slo" },
 };
 
 /** Ali imamo sploh kakšno omrežje. Če ne, se skrije tudi okvir okoli ikon. */
