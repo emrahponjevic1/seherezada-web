@@ -1,0 +1,488 @@
+/* ---------------------------------------------------------------------------
+   VODNIK ZA GOSTE HOSTLA — PRVA STRAN (/hostel) IN HIŠNI RED (/hostel/stay)
+   --------------------------------------------------------------------------- */
+
+.telo {
+  min-height: 100dvh;
+  background: #fffcf8;
+  color: #1c1917;
+  font-family: var(--font-family);
+}
+
+/* ---- Fotografija s pozdravom ---- */
+
+.glava {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 44dvh;
+  min-height: 19rem;
+  max-height: 30rem;
+  padding: max(1rem, env(safe-area-inset-top)) 1.25rem 3rem;
+  color: #fff;
+  background: #3b2418;
+}
+
+.slika {
+  z-index: -2;
+  object-fit: cover;
+  object-position: 34% 40%;
+}
+
+/* Zatemnitev zgoraj za logotip in jezike, spodaj za naslov. */
+.glava::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(180deg, rgba(40, 20, 12, 0.62) 0%, rgba(40, 20, 12, 0.12) 38%, rgba(40, 20, 12, 0.2) 52%, rgba(40, 20, 12, 0.86) 100%);
+}
+
+.traka {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 60rem;
+  margin: 0 auto;
+}
+
+.logo {
+  flex: none;
+  width: 4rem;
+  height: auto;
+}
+
+.jezici {
+  display: flex;
+  padding: 0.2rem;
+  border-radius: 99px;
+  background: rgba(28, 15, 9, 0.5);
+}
+
+.jezik {
+  min-width: 2.55rem;
+  height: 2.5rem;
+  display: grid;
+  place-items: center;
+  border-radius: 99px;
+  color: #fff;
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.jezik[aria-current="true"] {
+  background: #fff;
+  color: #1c1917;
+}
+
+.pozdrav {
+  width: 100%;
+  max-width: 60rem;
+  margin: 0 auto;
+}
+
+.naslov {
+  margin: 0;
+  font-size: clamp(2.15rem, 9.5vw, 3.4rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  line-height: 1;
+}
+
+.uvod {
+  margin: 0.55rem 0 0;
+  font-size: 1.02rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* ---- Vsebina, ki se zapelje čez fotografijo ---- */
+
+.list {
+  position: relative;
+  margin-top: -1.6rem;
+  padding: 1.25rem 1.25rem max(2.5rem, calc(env(safe-area-inset-bottom) + 1.5rem));
+  border-radius: 28px 28px 0 0;
+  background: #fffcf8;
+}
+
+.sredina {
+  max-width: 60rem;
+  margin: 0 auto;
+}
+
+/* ---- Naša restavracija ---- */
+
+.lokal {
+  display: flex;
+  overflow: hidden;
+  min-height: 9rem;
+  border-radius: 24px;
+  background: #a41023;
+  color: #fff;
+  text-decoration: none;
+}
+
+.lokalTekst {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.4rem;
+  padding: 1rem 0.5rem 1rem 1.1rem;
+}
+
+.lokalNaslov {
+  flex: 1;
+  font-size: 1.14rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.22;
+}
+
+.lokalMeni {
+  padding: 0.5rem 0.95rem;
+  border-radius: 99px;
+  background: #fff;
+  color: #a41023;
+  font-size: 0.85rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.lokalSlika {
+  position: relative;
+  flex: none;
+  width: 40%;
+  max-width: 16rem;
+}
+
+.lokalSlika img {
+  object-fit: cover;
+  mask-image: linear-gradient(90deg, transparent, #000 34%);
+}
+
+/* ---- Ploščice ---- */
+
+.plocice {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+}
+
+.plocica {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 9.25rem;
+  padding: 1rem;
+  border-radius: 24px;
+  background: var(--blaga);
+  color: #1c1917;
+  text-decoration: none;
+  transition: transform 0.15s ease;
+}
+
+.plocica:active {
+  transform: scale(0.975);
+}
+
+@media (hover: hover) {
+  .plocica:hover {
+    transform: translateY(-3px);
+  }
+}
+
+.plocicaNaslov {
+  /* Na ozkih telefonih malo manjše, da se nemške besede ne lomijo. */
+  font-size: clamp(0.95rem, 4.5vw, 1.08rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.18;
+  overflow-wrap: break-word;
+}
+
+.plocicaOpis {
+  margin-top: 0.3rem;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: #57534e;
+}
+
+.plocicaZnak {
+  margin-top: auto;
+  padding-top: 0.6rem;
+  align-self: flex-end;
+  display: grid;
+  color: var(--jaka);
+}
+
+/* Zadnja ploščica (hišni red) zapre mrežo čez celo širino, ikona je ob besedilu. */
+.plocice li:last-child {
+  grid-column: 1 / -1;
+}
+
+.plocice li:last-child .plocica {
+  position: relative;
+  min-height: 0;
+  padding-right: 4rem;
+}
+
+.plocice li:last-child .plocicaZnak {
+  position: absolute;
+  top: 50%;
+  right: 1rem;
+  padding: 0;
+  transform: translateY(-50%);
+}
+
+/* ---- Hitri gumbi ---- */
+
+.brzo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
+}
+
+.brzoGumb {
+  flex: 1 1 auto;
+  min-height: 3.25rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0 1.1rem;
+  border-radius: 99px;
+  background: #1c1917;
+  color: #fff;
+  font-size: 0.93rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.hitno {
+  background: #fff;
+  color: #a41023;
+  box-shadow: inset 0 0 0 1.5px #f1c4c8;
+}
+
+.jezik:focus-visible,
+.lokal:focus-visible,
+.plocica:focus-visible,
+.nazad:focus-visible,
+.brzoGumb:focus-visible {
+  outline: 3px solid #ea580c;
+  outline-offset: 2px;
+}
+
+/* ---- Hišni red ---- */
+
+.pravila {
+  padding: max(0.85rem, env(safe-area-inset-top)) 1.25rem max(2.5rem, calc(env(safe-area-inset-bottom) + 1.5rem));
+}
+
+.uska {
+  max-width: 40rem;
+  margin: 0 auto;
+}
+
+.nazad {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.75rem;
+  padding: 0 1.05rem 0 0.8rem;
+  border-radius: 99px;
+  background: #f3ede3;
+  color: #1c1917;
+  font-size: 0.92rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.praviloNaslov {
+  margin: 1.4rem 0 0;
+  font-size: clamp(1.9rem, 8vw, 2.6rem);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+  line-height: 1.05;
+}
+
+.praviloUvod {
+  margin: 0.55rem 0 0;
+  line-height: 1.5;
+  color: #57534e;
+}
+
+.vremena {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 1.4rem 0 0;
+}
+
+.vrijeme {
+  padding: 1rem;
+  border-radius: 24px;
+  background: #fff0e2;
+}
+
+.vrijeme dt {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #c2410c;
+}
+
+.vrijeme dd {
+  margin: 0.55rem 0 0;
+  font-size: clamp(1.08rem, 4.9vw, 1.5rem);
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
+}
+
+.popis {
+  list-style: none;
+  margin: 0.75rem 0 0;
+  padding: 0.35rem 1rem;
+  border: 1px solid #f2ede4;
+  border-radius: 24px;
+  background: #fff;
+}
+
+.stavka {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.85rem 0;
+  line-height: 1.35;
+}
+
+.stavka + .stavka {
+  border-top: 1px solid #f2ede4;
+}
+
+.stavka b {
+  font-weight: 700;
+}
+
+.stavkaZnak {
+  flex: none;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  border-radius: 14px;
+  background: var(--blaga);
+  color: var(--jaka);
+}
+
+.stavkaOpis {
+  display: block;
+  margin-top: 0.15rem;
+  font-size: 0.86rem;
+  color: #57534e;
+}
+
+.adresa {
+  margin-top: 0.75rem;
+  padding: 1.15rem;
+  border-radius: 24px;
+  background: #f3ede3;
+}
+
+.adresa h2 {
+  margin: 0;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #57534e;
+}
+
+/* Velike črke: gost pokaže telefon vozniku. */
+.adresa p {
+  margin: 0.35rem 0 1rem;
+  font-size: 1.45rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.2;
+}
+
+.adresa .brzoGumb {
+  width: 100%;
+}
+
+/* ---- Širši zasloni ---- */
+
+@media (min-width: 700px) {
+  .glava {
+    padding-inline: 2rem;
+  }
+
+  .slika {
+    object-position: 50% 42%;
+  }
+
+  .list {
+    padding: 1.75rem 2rem 3rem;
+  }
+
+  .plocice {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .plocica {
+    min-height: 11rem;
+  }
+
+  .lokalNaslov {
+    font-size: 1.5rem;
+  }
+
+  .brzoGumb {
+    flex: 0 0 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plocica {
+    transition: none;
+  }
+}
+
+/* Najožji telefoni (iPhone SE prve generacije, starejši Androidi). */
+@media (max-width: 355px) {
+  .logo {
+    width: 3.4rem;
+  }
+
+  .jezik {
+    min-width: 2.2rem;
+    font-size: 0.66rem;
+  }
+
+  .plocica {
+    padding: 0.85rem;
+  }
+
+  .plocicaNaslov {
+    font-size: 0.86rem;
+  }
+
+  .lokalMeni {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.78rem;
+  }
+}

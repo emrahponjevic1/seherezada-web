@@ -12,6 +12,13 @@ grupa: zagrade znače da se ime foldera ne pojavljuje u URL-u.
     linkovi/            /statistika/linkovi — sve linktree stranice, kreiranje i uređivanje
     budilica/           /statistika/budilica — dnevni poziv da Supabase ne zaspi
   links/                /links/<slug> — stranica s linkovima koju vidi gost
+  _vodic/, hostel/      vodič za goste hostela (/hostel): dugmad → mapa → lista;
+                        mapa stoji, lista se samo lista; klik na mjesto prvo
+                        ga pokaže na mapi, pa nudi dugme za navigaciju;
+                        sadržaj je u kodu, ne u bazi: mjesta u _vodic/mjesta.ts,
+                        put autobusom korak po korak u _vodic/putevi.ts,
+                        kućni red u _vodic/pravila.ts (mora se slagati s
+                        Bookingom), parking s cijenama u _vodic/parking.ts; izgled mape u _vodic/stilMape.ts
   q/[slug]/             kratki linkovi (seherezada.net/q/...)
   _ankete/, anketa/     ankete za ekipu (/anketa) — sve u _ankete/README.md
     statistika/ankete/  rezultati anketa u panelu
@@ -127,11 +134,11 @@ grane, a dizajner upozorava da se takav kod ne štampa.
 ## Kako sve obrisati
 
 1. Obriši ovaj folder `src/app/(statistika)/`.
-2. `src/proxy.ts`: iz matchera ukloni `|q/|statistika|links`.
-3. `next.config.ts`: ukloni blokove headera za `/statistika`, `/q/` i `/links`.
+2. `src/proxy.ts`: iz matchera ukloni `|q/|statistika|links|hostel`.
+3. `next.config.ts`: ukloni blokove headera za `/statistika`, `/q/`, `/links` i `/hostel`.
 4. `vercel.json`: ukloni cron `/statistika/budilica` (regija `fra1` može ostati).
-5. `package.json`: ukloni `postgres`, `qr-code-styling`, `ua-parser-js`
-   i `@types/ua-parser-js`.
+5. `package.json`: ukloni `postgres`, `qr-code-styling`, `ua-parser-js`,
+   `maplibre-gl`, `@mapbox/tiny-sdf` i `@types/ua-parser-js`.
 6. `.env.example`: ukloni `DATABASE_URL`, `ADMIN_GESLO` i `CRON_SECRET`.
 7. `messages/*.json`: iz `zasebnost` ukloni `qrNaslov` i `qrOpis` (6 jezika),
    te pripadajući odlomak u `src/components/legal/ZasebnostPageContent.tsx`.

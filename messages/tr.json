@@ -1038,7 +1038,7 @@
     "oznaka": "KİŞİSEL VERİLERİN KORUNMASI · GDPR VE ZVOP-2",
     "naslov": "Kişisel verilerin korunması ve gizlilik politikası",
     "uvod": "Šeherezada restoranı olarak güveninize çok değer veriyoruz. Kişisel verilerinizi (AB) 2016/679 sayılı Tüzük (Genel Veri Koruma Tüzüğü – GDPR), Slovenya Kişisel Verilerin Korunması Kanunu (ZVOP-2) ve yürürlükteki Slovenya mevzuatı uyarınca işliyoruz.",
-    "posodobitev": "Son güncelleme: 28 Eylül 2026",
+    "posodobitev": "Son güncelleme: 24 Aralık 2026",
     "razdelek1": "1. Veri sorumlusu",
     "razdelek1Uvod": "Bu web sitesi üzerinden ya da yeme içme hizmetlerimiz kapsamında toplanan kişisel verilerinizin sorumlusu:",
     "oznakaZnamka": "Marka:",
@@ -1101,6 +1101,7 @@
     "gumbMeni": "Menüye dön",
     "gumbKontakt": "İletişim",
     "zemljevid": "• <b>Google Maps</b> — İletişim ve Şubeler sayfalarında gömülü bir Google haritası vardır. Ancak siz onay verdikten sonra ya da yerindeki düğmeye bastığınızda yüklenir. O anda haritayı Google Ireland Ltd. gösterir, bu sırada IP adresinizi alır ve kendi çerezlerini ayarlar. Haritayı ziyaret analizi için kullanmıyoruz.",
+    "zemljevidVodnik": "• <b>OpenFreeMap</b> (Hyperknot Software Kft., Macaristan) — seherezada.net/hostel adresindeki hostel misafirleri rehberi, bu sağlayıcının OpenStreetMap verilerine dayanan haritasını gösterir. Harita görüntülendiğinde sağlayıcı IP adresinizi ve haritanın hangi bölümünün gösterildiği bilgisini alır. Çerez ayarlamaz, olağan kayıtlarında IP adresi tutmaz ve kendi beyanına göre bu kayıtları 7 gün sonra siler. Konumunuzu istemiyoruz. Yol tarifini seçerseniz Google Haritalar açılır ve orada Google'ın kuralları geçerlidir.",
     "analitika": "• <b>Google Analytics</b> — yalnızca bannerda „Tümünü kabul et“ seçerseniz yüklenir. Onunla ziyaretleri ve tıklamaları (ör. telefon numarasına veya yol tarifine) sayıyoruz; böylece misafirlerin sitede neyi faydalı bulduğunu biliyoruz. Bu sırada Google Ireland Ltd. IP adresinizi (saklamadan) ve tarayıcı, cihaz ile ziyaret edilen sayfalar hakkındaki bilgileri alır. Google sinyallerini ve reklam özelliklerini kullanmıyoruz. Veriler 14 ay saklanır. ABD’ye olası aktarım AB-ABD Veri Gizliliği Çerçevesi ile güvence altındadır. Onayınızı istediğiniz zaman Çerezler sayfasından geri çekebilirsiniz.",
     "posta": "• <b>Zoho Mail</b> — iletişim formu üzerinden bize gönderdiğiniz mesaj, posta kutumuzun da bulunduğu e-posta sağlayıcısı Zoho üzerinden iletilir. Hesap Avrupa veri merkezinde olduğu için veriler Avrupa Birliği dışına çıkmaz. Zoho bu sırada adınızı, e-posta adresinizi, telefon numaranızı ve mesajınızın içeriğini işler.",
     "baza": "• <b>Supabase</b> (Supabase Inc.) — 2. bölümde açıklanan QR kodu tarama kayıtlarını bu sağlayıcının Frankfurt’taki (AB) veri merkezinde bulunan bir veritabanında saklarız. ABD’den olası erişimler AB Standart Sözleşme Maddeleri ile güvence altındadır."

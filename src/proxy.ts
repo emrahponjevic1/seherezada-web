@@ -51,7 +51,8 @@ export default function proxy(zahteva: NextRequest) {
 // spletišča. Brez izjeme bi next-intl /statistika prepisal v /sl/statistika in
 // vrnil 404; /links in /anketa imata jezike urejene po svoje (glava accept-language in
 // ?jezik=), ker vsa besedila na njem napiše lastnik, ne prevajalec.
+// Enako velja za /hostel, vodnik za goste hostla (vsebina v _vodic/).
 // Vse o tem je v src/app/(statistika)/ — glej README.md tam.
 export const config = {
-  matcher: "/((?!api|_next|_vercel|q/|statistika|links|anketa|kolo-srece)[^.]*)",
+  matcher: "/((?!api|_next|_vercel|q/|statistika|links|anketa|kolo-srece|hostel)[^.]*)",
 };

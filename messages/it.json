@@ -1052,7 +1052,7 @@
     "oznaka": "PROTEZIONE DEI DATI PERSONALI · GDPR E ZVOP-2",
     "naslov": "Informativa sulla protezione dei dati personali e sulla privacy",
     "uvod": "Nel ristorante Šeherezada teniamo molto alla vostra fiducia. Trattiamo i vostri dati personali in conformità al Regolamento (UE) 2016/679 (Regolamento generale sulla protezione dei dati – GDPR), alla legge slovena sulla protezione dei dati personali (ZVOP-2) e alla normativa slovena vigente.",
-    "posodobitev": "Ultimo aggiornamento: 28 settembre 2026",
+    "posodobitev": "Ultimo aggiornamento: 24 dicembre 2026",
     "razdelek1": "1. Titolare del trattamento dei dati",
     "razdelek1Uvod": "Il titolare del trattamento dei vostri dati personali, raccolti tramite questo sito web o nell’ambito dei nostri servizi di ristorazione, è:",
     "oznakaZnamka": "Marchio:",
@@ -1115,6 +1115,7 @@
     "gumbMeni": "Torna al menù",
     "gumbKontakt": "Contatti",
     "zemljevid": "• <b>Google Maps</b> — nelle pagine Contatti e Sedi è incorporata una mappa di Google. Si carica solo dopo il vostro consenso, oppure quando premete il pulsante al suo posto. In quel momento Google Ireland Ltd. mostra la mappa, riceve il vostro indirizzo IP e imposta i propri cookie. Non usiamo la mappa per analizzare le visite.",
+    "zemljevidVodnik": "• <b>OpenFreeMap</b> (Hyperknot Software Kft., Ungheria) — la guida per gli ospiti dell'ostello su seherezada.net/hostel mostra una mappa di questo fornitore, basata su dati OpenStreetMap. Quando la mappa viene visualizzata, il fornitore riceve il vostro indirizzo IP e l'indicazione della parte di mappa mostrata. Non imposta cookie, non conserva gli indirizzi IP nei normali registri e, secondo quanto dichiara, cancella tali registri dopo 7 giorni. Non chiediamo la vostra posizione. Se scegliete le indicazioni, si apre Google Maps, dove valgono le condizioni di Google.",
     "analitika": "• <b>Google Analytics</b> — si carica solo se nel banner scegliete “Accetta tutti”. Lo usiamo per contare visite e clic (ad es. sul numero di telefono o sulle indicazioni per raggiungerci), per capire cosa è utile agli ospiti sul sito. In questo modo Google Ireland Ltd. riceve il vostro indirizzo IP, che non conserva, e dati su browser, dispositivo e pagine visitate. Non usiamo i segnali Google né funzioni pubblicitarie. I dati sono conservati per 14 mesi. L’eventuale trasferimento negli USA è tutelato dal Data Privacy Framework UE-USA. Potete revocare il consenso in qualsiasi momento nella pagina Cookie.",
     "posta": "• <b>Zoho Mail</b> — il messaggio che ci inviate tramite il modulo di contatto passa dal fornitore di posta elettronica Zoho, dove si trova anche la nostra casella. L'account è nel centro dati europeo, quindi i dati non lasciano l'Unione europea. Zoho tratta in questo modo il vostro nome, l'indirizzo e-mail, il numero di telefono e il contenuto del messaggio.",
     "baza": "• <b>Supabase</b> (Supabase Inc.) — le registrazioni delle scansioni dei codici QR descritte nella sezione 2 sono conservate in un database presso questo fornitore, nel suo centro dati di Francoforte (UE). L’eventuale accesso dagli Stati Uniti è tutelato dalle clausole contrattuali tipo dell’UE."

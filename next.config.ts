@@ -140,6 +140,19 @@ const nextConfig: NextConfig = {
           { key: "Referrer-Policy", value: "no-referrer" },
         ],
       },
+
+      /**
+       * VODNIK ZA GOSTE HOSTLA — NIKOLI V ISKALNIK
+       * Google že meša hostel in restavracijo na istem naslovu.
+       */
+      {
+        source: "/hostel",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/hostel/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
       {
         source: "/kolo-srece",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],

@@ -294,6 +294,12 @@ export default function ZasebnostPageContent() {
               {t.rich("zemljevid", { b: (chunks) => <strong>{chunks}</strong> })}
             </p>
 
+            {/* Zemljevid v vodniku za goste hostla (/hostel). Podatki o
+                hrambi so iz openfreemap.org/privacy, december 2026. */}
+            <p className={styles.bodyText}>
+              {t.rich("zemljevidVodnik", { b: (chunks) => <strong>{chunks}</strong> })}
+            </p>
+
             {/* Google Analytics — naloži se samo po privolitvi v pasici.
                 Rok hrambe (14 mesecev) je nastavljen v GA4 pod Admin →
                 Data retention; če ga spremeniš, popravi tudi to besedilo. */}

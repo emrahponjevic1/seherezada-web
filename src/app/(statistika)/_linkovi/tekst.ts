@@ -26,11 +26,16 @@ const SRODNI: Record<string, LocaleCode> = { hr: "bs", sr: "bs", sh: "bs", me: "
 
 /**
  * Jezik gosta: najprej izrecna izbira (?jezik=de), sicer prvi jezik telefona,
- * ki ga imamo. Če ne ujamemo nobenega, privzeti jezik.
+ * ki ga imamo. Če ne ujamemo nobenega, rezervni jezik — privzeto slovenščina;
+ * vodnik za goste hostla (/hostel) poda angleščino, ker so tam večinoma tujci.
  */
-export function jezikGosta(accept: string | null, trazeni?: string | null): LocaleCode {
+export function jezikGosta(
+  accept: string | null,
+  trazeni?: string | null,
+  rezerva: LocaleCode = DEFAULT_LOCALE.code
+): LocaleCode {
   if (trazeni && jeJezik(trazeni)) return trazeni;
-  if (!accept) return DEFAULT_LOCALE.code;
+  if (!accept) return rezerva;
 
   const zelje = accept
     .split(",")
@@ -48,7 +53,7 @@ export function jezikGosta(accept: string | null, trazeni?: string | null): Loca
     const kod = SRODNI[osnovni] ?? osnovni;
     if (jeJezik(kod)) return kod;
   }
-  return DEFAULT_LOCALE.code;
+  return rezerva;
 }
 
 /**
