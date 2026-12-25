@@ -70,6 +70,15 @@ export function IkonaAnketa(p: Lastnosti) {
   );
 }
 
+export function IkonaPoruka(p: Lastnosti) {
+  return (
+    <Okvir {...p}>
+      <path d="M4 7.5A3.5 3.5 0 0 1 7.5 4h9A3.5 3.5 0 0 1 20 7.5v5a3.5 3.5 0 0 1-3.5 3.5H12l-4.5 4v-4A3.5 3.5 0 0 1 4 12.5z" />
+      <path d="M8.5 8.5h7M8.5 12h4" />
+    </Okvir>
+  );
+}
+
 export function IkonaPlus(p: Lastnosti) {
   return (
     <Okvir {...p}>

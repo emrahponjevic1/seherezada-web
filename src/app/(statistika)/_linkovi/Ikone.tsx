@@ -133,6 +133,12 @@ const RISBE: Record<string, React.ReactNode> = {
       <path d="M4.4 17.2l4.7-4.5a2 2 0 0 1 2.8 0L16 17.2" />
     </>
   ),
+  poruka: (
+    <>
+      <path d="M4 7.5A3.5 3.5 0 0 1 7.5 4h9A3.5 3.5 0 0 1 20 7.5v5a3.5 3.5 0 0 1-3.5 3.5H12l-4.5 4v-4A3.5 3.5 0 0 1 4 12.5z" />
+      <path d="M8.5 8.5h7M8.5 12h4" />
+    </>
+  ),
   srce: <path d="M12 20s-7.2-4.5-8.6-9A4.9 4.9 0 0 1 12 6.5 4.9 4.9 0 0 1 20.6 11c-1.4 4.5-8.6 9-8.6 9z" />,
 };
 
@@ -156,6 +162,7 @@ export const IKONE: { kljuc: string; naziv: string }[] = [
   { kljuc: "halal", naziv: "Halal" },
   { kljuc: "web", naziv: "Web" },
   { kljuc: "srce", naziv: "Srce" },
+  { kljuc: "poruka", naziv: "Poruka" },
 ];
 
 /** Ali je vrednost ikona s seznama (in ne emoji). */

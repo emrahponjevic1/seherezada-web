@@ -9,6 +9,7 @@ import {
   IkonaLinktree,
   IkonaOdjava,
   IkonaPlus,
+  IkonaPoruka,
   IkonaPregled,
   IkonaQr,
   IkonaVanjski,
@@ -18,19 +19,20 @@ import o from "./Okvir.module.css";
 // ---------------------------------------------------------------------------
 // MENI NADZORNE PLOŠČE
 //
-// Štirje deli, vsak s svojo stranjo: Pregled (številke), QR kode, Linktree,
-// Ankete (rezultati anket za ekipo).
+// Pet delov, vsak s svojo stranjo: Pregled (številke), QR kode, Linktree,
+// Poruke (sporočila gostov z /mnenje), Ankete (rezultati anket za ekipo).
 // Ustvarjanje je v meniju vedno pri roki — lastnik ne išče gumba po straneh.
 //
-// Na telefonu isti štirje deli kot zavihki na dnu, peti je "Novo" z
+// Na telefonu isti deli kot zavihki na dnu, zadnji je "Novo" z
 // izbiro med QR kodo in linktree stranjo.
 // ---------------------------------------------------------------------------
 
-type Del = "pregled" | "kodovi" | "linkovi" | "ankete";
+type Del = "pregled" | "kodovi" | "linkovi" | "poruke" | "ankete";
 
 /** Kateri del menija je aktiven glede na naslov strani. */
 function aktivniDel(pot: string): Del {
   if (pot.startsWith("/statistika/linkovi")) return "linkovi";
+  if (pot.startsWith("/statistika/poruke")) return "poruke";
   if (pot.startsWith("/statistika/ankete")) return "ankete";
   if (pot === "/statistika") return "pregled";
   // /statistika/kodovi, /statistika/novi in /statistika/<id> so vse kode.
@@ -41,6 +43,7 @@ const STAVKE: { del: Del; href: string; naziv: string; kratko: string; Ikona: ty
   { del: "pregled", href: "/statistika", naziv: "Pregled", kratko: "Pregled", Ikona: IkonaPregled },
   { del: "kodovi", href: "/statistika/kodovi", naziv: "QR kodovi", kratko: "Kodovi", Ikona: IkonaQr },
   { del: "linkovi", href: "/statistika/linkovi", naziv: "Linktree", kratko: "Linktree", Ikona: IkonaLinktree },
+  { del: "poruke", href: "/statistika/poruke", naziv: "Poruke gostiju", kratko: "Poruke", Ikona: IkonaPoruka },
   { del: "ankete", href: "/statistika/ankete", naziv: "Ankete", kratko: "Ankete", Ikona: IkonaAnketa },
 ];
 

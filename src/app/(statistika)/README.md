@@ -22,6 +22,12 @@ grupa: zagrade znače da se ime foldera ne pojavljuje u URL-u.
   q/[slug]/             kratki linkovi (seherezada.net/q/...)
   _ankete/, anketa/     ankete za ekipu (/anketa) — sve u _ankete/README.md
     statistika/ankete/  rezultati anketa u panelu
+  _poruke/, mnenje/     /mnenje/<lokal> — gost piše direktno vodstvu (dugme na
+                        linktreeu); svoja tabela poruke_gostiju, briše se nakon
+                        12 mjeseci (budilica). Svi gosti vide isto, bez obzira na
+                        ocjenu: Google zabranjuje da se samo zadovoljni šalju na
+                        njihove recenzije
+    statistika/poruke/  pristigle poruke u panelu
 ```
 
 Folderi `_qr` i `_linkovi` su privatni (donja crta): Next.js od njih ne pravi
@@ -134,8 +140,8 @@ grane, a dizajner upozorava da se takav kod ne štampa.
 ## Kako sve obrisati
 
 1. Obriši ovaj folder `src/app/(statistika)/`.
-2. `src/proxy.ts`: iz matchera ukloni `|q/|statistika|links|hostel`.
-3. `next.config.ts`: ukloni blokove headera za `/statistika`, `/q/`, `/links` i `/hostel`.
+2. `src/proxy.ts`: iz matchera ukloni `|q/|statistika|links|hostel|mnenje`.
+3. `next.config.ts`: ukloni blokove headera za `/statistika`, `/q/`, `/links`, `/hostel` i `/mnenje`.
 4. `vercel.json`: ukloni cron `/statistika/budilica` (regija `fra1` može ostati).
 5. `package.json`: ukloni `postgres`, `qr-code-styling`, `ua-parser-js`,
    `maplibre-gl`, `@mapbox/tiny-sdf` i `@types/ua-parser-js`.

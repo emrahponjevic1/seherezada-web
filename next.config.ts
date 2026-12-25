@@ -153,6 +153,18 @@ const nextConfig: NextConfig = {
         source: "/hostel/:path*",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
       },
+      /**
+       * SPOROČILO GOSTA VODSTVU — NIKOLI V ISKALNIK
+       * Sem pelje gumb s strani s povezavami. Glej (statistika)/_poruke/
+       */
+      {
+        source: "/mnenje",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
+      {
+        source: "/mnenje/:path*",
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
       {
         source: "/kolo-srece",
         headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],

@@ -1,0 +1,396 @@
+/* ---------------------------------------------------------------------------
+   SPOROČILA GOSTOV — stran /mnenje (zgoraj) in seznam v plošči (spodaj)
+
+   Barve, radiji in odmiki iz CLAUDE.md. Telefon je glavni zaslon.
+   --------------------------------------------------------------------------- */
+
+.sekcija {
+  min-height: 100dvh;
+  background:
+    radial-gradient(40rem 24rem at 50% -4rem, rgba(245, 158, 11, 0.12), transparent 70%),
+    #fffcf8;
+  color: #1c1917;
+  font-family: inherit;
+  padding: 5rem 2rem 5.5rem;
+}
+
+@media (max-width: 1024px) {
+  .sekcija {
+    padding: 4rem 1.5rem 4.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .sekcija {
+    padding: 3.5rem 1.25rem 4rem;
+  }
+}
+
+.uski {
+  width: 100%;
+  max-width: 34rem;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.jezici {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-left: -0.6rem;
+}
+
+.jezik {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0.3rem 0.6rem;
+  border: 1px solid transparent;
+  border-radius: 99px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #78716c;
+  text-decoration: none;
+}
+.jezik:hover {
+  color: #ea580c;
+}
+.jezikAktivan {
+  color: #9a3412;
+  background: #fff7ed;
+  border-color: #fed7aa;
+}
+
+.lokal {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.znak {
+  width: 52px;
+  height: 52px;
+  border-radius: 16px;
+  display: block;
+}
+
+.lokalTekst {
+  display: flex;
+  flex-direction: column;
+  font-size: 0.9rem;
+  line-height: 1.4;
+  color: #57534e;
+}
+.lokalTekst b {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #1c1917;
+}
+
+.naslov {
+  font-size: clamp(1.6rem, 5vw, 2.1rem);
+  line-height: 1.15;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.uvod {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #57534e;
+}
+
+.kartica {
+  background: #fff;
+  border: 1px solid #f2ede4;
+  border-radius: 24px;
+  padding: 1.6rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  box-shadow: 0 10px 30px -18px rgba(28, 25, 23, 0.12);
+}
+
+@media (max-width: 640px) {
+  .kartica {
+    padding: 1.25rem 1.1rem 1.4rem;
+    border-radius: 20px;
+  }
+}
+
+.zamka {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.polje {
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.oznaka {
+  padding: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.neobavezno {
+  font-weight: 500;
+  color: #78716c;
+}
+
+.pomoc {
+  font-size: 0.86rem;
+  line-height: 1.5;
+  color: #57534e;
+}
+
+/* ---- Zvezdice ---- */
+
+.zvijezde {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  margin-top: 0.6rem;
+}
+
+.zvijezda {
+  position: relative;
+  display: grid;
+  place-items: center;
+  height: 3.5rem;
+  border-radius: 14px;
+  color: #d6cfc3;
+  cursor: pointer;
+  transition: color 0.12s;
+  -webkit-tap-highlight-color: transparent;
+}
+.zvijezda svg {
+  width: 2.6rem;
+  height: 2.6rem;
+}
+.zvijezda input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.puna {
+  color: #f59e0b;
+}
+.zvijezda:has(input:focus-visible) {
+  outline: 3px solid rgba(234, 88, 12, 0.35);
+  outline-offset: -2px;
+}
+
+/* Z miško se do izbrane obarvajo vse zvezdice; na telefonu hoverja ni. */
+@media (hover: hover) {
+  .zvijezde:hover .zvijezda {
+    color: #fbbf24;
+  }
+  .zvijezde .zvijezda:hover ~ .zvijezda {
+    color: #d6cfc3;
+  }
+}
+
+.krajevi {
+  display: flex;
+  justify-content: space-between;
+  padding: 0 0.4rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #78716c;
+}
+
+/* ---- Vnos ---- */
+
+.unos {
+  width: 100%;
+  box-sizing: border-box;
+  /* 16 px ali več: iPhone sicer ob dotiku poveča celo stran. */
+  font: inherit;
+  font-size: 1rem;
+  line-height: 1.55;
+  color: #1c1917;
+  background: #fffdfa;
+  border: 1.5px solid #ebe4d8;
+  border-radius: 14px;
+  padding: 0.8rem 0.95rem;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+textarea.unos {
+  min-height: 8rem;
+  resize: vertical;
+}
+.unos::placeholder {
+  color: #8a827b;
+}
+.unos:focus {
+  outline: none;
+  border-color: #fb923c;
+  box-shadow: 0 0 0 4px rgba(251, 146, 60, 0.18);
+}
+
+.greska {
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #b91c1c;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 14px;
+  padding: 0.75rem 1rem;
+}
+
+.dugme {
+  width: 100%;
+  min-height: 3.5rem;
+  font: inherit;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #fff;
+  background: #c2410c;
+  border: 0;
+  border-radius: 99px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.dugme:hover:not(:disabled) {
+  background: #9a3412;
+}
+.dugme:focus-visible {
+  outline: 3px solid rgba(234, 88, 12, 0.4);
+  outline-offset: 3px;
+}
+.dugme:disabled {
+  opacity: 0.65;
+  cursor: progress;
+}
+
+.sitno {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: #78716c;
+}
+.sitno a {
+  color: #9a3412;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.hvala {
+  align-items: center;
+  text-align: center;
+  gap: 0.9rem;
+  padding-top: 2.25rem;
+  padding-bottom: 2.25rem;
+}
+
+.hvalaZnak {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+  color: #047857;
+}
+
+.hvalaNaslov {
+  font-size: 1.3rem;
+  font-weight: 800;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+/* ---- Seznam v plošči (/statistika/poruke) -------------------------------- */
+
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  max-width: 52rem;
+}
+
+.poruka {
+  background: #fff;
+  border: 1px solid #f2ede4;
+  border-radius: 20px;
+  padding: 1.15rem 1.35rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.porukaGlava {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #78716c;
+}
+
+.maleZvijezde {
+  display: inline-flex;
+  color: #d6cfc3;
+}
+.maleZvijezde svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.porukaTekst {
+  font-size: 1rem;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  max-width: 65ch;
+}
+
+.bezTeksta {
+  font-size: 0.93rem;
+  color: #78716c;
+}
+
+.porukaDno {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.6rem 1rem;
+}
+
+.kontakt {
+  font-size: 0.93rem;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.kontakt a {
+  color: #c2410c;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.bezKontakta {
+  font-size: 0.87rem;
+  color: #78716c;
+}

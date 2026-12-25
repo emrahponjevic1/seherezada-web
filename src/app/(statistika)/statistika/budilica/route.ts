@@ -1,4 +1,5 @@
 import { baza, imaBazu } from "@/app/(statistika)/_qr/baza";
+import { MESECEV_HRAMBE as MESECEV_HRAMBE_PORUK } from "@/app/(statistika)/_poruke/shema";
 
 // ---------------------------------------------------------------------------
 // BUDILKA ZA BAZO IN ROK HRAMBE  —  /statistika/budilica
@@ -11,6 +12,8 @@ import { baza, imaBazu } from "@/app/(statistika)/_qr/baza";
 //    zapisan v politiki zasebnosti (razdelek 5) in se izvaja TUKAJ, vsak dan:
 //      - zapisi o skeniranjih QR kod: 24 mesecev
 //      - poskusi prijave (zgoščen IP): 1 dan
+//      - sporočila gostov z /mnenje: 12 mesecev (rok piše pod obrazcem,
+//        glej _poruke/tekst.ts)
 //    Če rok spremeniš, spremeni tudi besedilo "varnost3" v messages/*.json.
 //
 // Vercel Cron (vercel.json) to pot pokliče enkrat na dan. Cron teče samo na
@@ -40,7 +43,7 @@ export async function GET(zahteva: Request) {
     const sql = baza();
     await sql`select 1`;
 
-    const izbrisano = { skeniranja: 0, poskusiPrijave: 0 };
+    const izbrisano = { skeniranja: 0, poskusiPrijave: 0, porukeGostiju: 0 };
     if (await tabelaObstaja("qr_skeniranja")) {
       const r = await sql`
         delete from qr_skeniranja
@@ -50,6 +53,12 @@ export async function GET(zahteva: Request) {
     if (await tabelaObstaja("admin_prijave")) {
       const r = await sql`delete from admin_prijave where vrijeme < now() - interval '1 day'`;
       izbrisano.poskusiPrijave = r.count;
+    }
+    if (await tabelaObstaja("poruke_gostiju")) {
+      const r = await sql`
+        delete from poruke_gostiju
+        where vrijeme < now() - make_interval(months => ${MESECEV_HRAMBE_PORUK})`;
+      izbrisano.porukeGostiju = r.count;
     }
 
     return Response.json({ ok: true, cas: new Date().toISOString(), izbrisano });
